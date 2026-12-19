@@ -25,7 +25,6 @@ li a{font-weight:535;width:fit-content}
 #spatial-navigation .picture img{position:absolute;top:0;left:0;width:200%;max-width:none}
 #cooperative-sensing .picture{padding:5px}
 #roadside-infrastructure .picture{width:90%;margin:auto}
-footer.frame{margin-top:0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.5;padding:18px 0 34px}
 @media(max-width:940px){
  h1{font-size:36px}
  .project{grid-template-columns:28% minmax(0,1fr);column-gap:27px;padding:26px 0}

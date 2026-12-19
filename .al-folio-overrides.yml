@@ -6,7 +6,7 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _includes/footer.liquid
     upstream_sha256: 65219faad5445eb4456649d77921acd07845875bbcad4fb8f33b12b3d52d96d2
-    local_sha256: de2aaefb2286f0def0593a6b9e6d4098dd0a7ffbc738510b7bc276fe0ea82097
+    local_sha256: 7214358ca13047510fa37141ccdf77791a479e5de61bf4fc0f73a5d13dd3f2b3
     acknowledged_at: '2026-12-19'
   _includes/head.liquid:
     owner: al_folio_core
@@ -41,7 +41,7 @@ overrides:
     gem_version: 1.0.15
     upstream_path: _layouts/about.liquid
     upstream_sha256: 2c28eb83b71fe65f252202c11f0b4a19a9b6f1faccdc870b4f91c4ea51d0c6f1
-    local_sha256: 3fcbfd316e3e2686dfd61a1b28052bca89209163ee98390dc7046b30c54c9e5e
+    local_sha256: 4ebddf6964409ebe06e1c6c4561f0555890c31a84839dfb66052bee3430484f4
     acknowledged_at: '2026-12-19'
   _layouts/bib.liquid:
     owner: al_folio_core

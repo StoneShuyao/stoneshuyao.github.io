@@ -100,6 +100,10 @@ Every push to `main` starts the [GitHub Actions workflow](https://github.com/Sto
 
 This repository is public. Review `git diff --cached --stat` and the staged PDFs before pushing. Keep private drafts, Overleaf projects, and local tools outside the repository. Git ignores `_site/`, `_release/`, and the local reference screenshots in `_previews/`.
 
+The footer shows the latest commit date for the site’s content, templates, assets, or build configuration in Ann Arbor time. The workflow checks out the full history so a README edit or rebuild leaves this date unchanged. Builds without Git history use the build date.
+
+Only the production homepage embeds the MapMyVisitors globe. The widget runs in a sandboxed iframe and uses IP addresses to estimate visitor locations. [Visitor statistics](https://mapmyvisitors.com/web/1ca56) are public. The embed settings live in [`_config.production.yml`](_config.production.yml). Regular local previews omit the widget.
+
 ## Search and sharing
 
 Local previews use `noindex,nofollow`. The production build applies [`_config.production.yml`](_config.production.yml) to generate canonical URLs, sharing metadata, [sitemap.xml](https://stoneshuyao.github.io/sitemap.xml), and [robots.txt](https://stoneshuyao.github.io/robots.txt). Each page uses its own description or falls back to the site description. Sharing cards use the portrait from the About page.

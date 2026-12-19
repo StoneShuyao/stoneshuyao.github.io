@@ -168,6 +168,18 @@ verification = production.fetch("google_site_verification", "")
 summaries = paths.map do |path|
   html = File.read(File.join(site, path, "index.html"))
   head = html.split("</head>", 2).first
+  footer = html[%r{<footer\b.*?</footer>}m].to_s
+  abort "Missing copyright on #{path}" unless footer.match?(/© Copyright \d{4} #{Regexp.escape(site_title)}\./)
+  unless footer.match?(%r{Last updated: <time datetime="\d{4}-\d{2}-\d{2}">[A-Za-z]+ \d{1,2}, \d{4}</time>\.})
+    abort "Missing last update on #{path}"
+  end
+  if release && path == "/"
+    globe = production.fetch("visitor_globe")
+    script = "https://mapmyvisitors.com/globe.js?d=#{globe.fetch('key')}"
+    abort "Missing or duplicate globe" unless html.scan(script).size == 1 && html.include?(globe.fetch("stats"))
+  elsif html.include?("mapmyvisitors.com/")
+    abort "Unexpected visitor tracking on #{path}"
+  end
   if path == "/"
     abort "Wrong homepage title" unless head.scan(%r{<title>(.*?)</title>}).flatten == [site_title]
   end

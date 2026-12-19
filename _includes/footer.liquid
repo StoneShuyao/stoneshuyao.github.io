@@ -1,23 +1,25 @@
-{% if page.layout == 'teaching-service' or page.layout == 'awards' %}
-  {% assign cv = site.data.socials | where: 'class', 'cv' | first %}
-  <footer class="frame">
-    <a href="{{ page.root }}{{ cv.url | escape }}" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
-    <a href="#top">Back to top ↑</a>
-  </footer>
-{% elsif page.layout == 'projects' or page.layout == 'project' %}
-  <footer class="frame{% if page.layout == 'project' %} reading{% endif %}">
-    {% if page.layout == 'projects' %}
-      <a href="{{ page.root }}publications/">All publications →</a>
-    {% else %}
-      <a href="../#{{ page.slug }}">← All projects</a>
-    {% endif %}
-    <a href="#top">Back to top ↑</a>
-  </footer>
+{% assign updated = site.data.last_updated | default: site.time %}
+{% if page.layout == 'about' or page.layout == 'publications' %}
+  {% assign wide_footer = true %}
 {% else %}
-<footer>
-  <div class="frame">
-    <span>© {{ site.time | date: "%Y" }} {{ site.title | escape }}</span>
-    <a href="#top">Back to top ↑</a>
+  {% assign wide_footer = false %}
+{% endif %}
+<footer{% unless wide_footer %} class="frame{% if page.layout == 'project' %} reading{% endif %}"{% endunless %}>
+  <div class="footer-body{% if wide_footer %} frame{% endif %}">
+    <p class="copyright">
+      <span>© Copyright {{ site.time | date: "%Y" }} {{ site.title | escape }}.</span>
+      <span>Last updated: <time datetime="{{ updated | date: '%Y-%m-%d' }}">{{ updated | date: "%B %-d, %Y" }}</time>.</span>
+    </p>
+    <div class="footer-links">
+      {% if page.layout == 'teaching-service' or page.layout == 'awards' %}
+        {% assign cv = site.data.socials | where: 'class', 'cv' | first %}
+        <a href="{{ page.root }}{{ cv.url | escape }}" target="_blank" rel="noopener">Curriculum vitae (PDF)</a>
+      {% elsif page.layout == 'projects' %}
+        <a href="{{ page.root }}publications/">All publications →</a>
+      {% elsif page.layout == 'project' %}
+        <a href="../#{{ page.slug }}">← All projects</a>
+      {% endif %}
+      <a href="#top">Back to top ↑</a>
+    </div>
   </div>
 </footer>
-{% endif %}

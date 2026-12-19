@@ -6,3 +6,7 @@ allow_indexing: true
 # Search Console HTML tag: paste only the content value.
 google_site_verification: "PQfPVET0RWvwwl_dZZ2UklY2v_OqnDhi25iSGuyZ2n8"
 include: ["_pages", "_production"]
+# Public MapMyVisitors embed and statistics for the homepage only.
+visitor_globe:
+  key: "hpLfiAvh6E8K2OQ1jn_QE7h6ZwybRyyW1xXtQb9ECRo"
+  stats: "https://mapmyvisitors.com/web/1ca56"

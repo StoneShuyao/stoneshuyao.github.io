@@ -3,6 +3,16 @@
  :root[data-theme="dark"] :is(#heven,#vips,#vilam) .picture{box-shadow:0 0 0 3px #fff}
 }
 .about{padding:46px 0 0}
+.visitor-globe{margin:32px auto 0;display:grid;justify-items:center;gap:5px;font-size:13px}
+/* The globe is transparent. Change the disk without reloading the counter. */
+.visitor-globe iframe{
+ --ocean:#fff;display:block;border:0;max-width:100%;color-scheme:only light;
+ background:radial-gradient(closest-side,var(--ocean) 99%,transparent 100%) center top / 200px 200px no-repeat
+}
+[data-theme="dark"] .visitor-globe iframe{--ocean:#000}
+.visitor-globe a{color:var(--muted)}
+.visitor-globe a:hover{color:var(--link)}
+@media print{.visitor-globe{display:none}}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) 245px;column-gap:58px;align-items:start;grid-template-areas:"bio portrait" "interests portrait";row-gap:30px}
 .bio{grid-area:bio}
 h1{font-size:46px;line-height:1.14;letter-spacing:-1.65px;font-weight:300;margin:0 0 18px;display:flex;align-items:baseline;flex-wrap:wrap;row-gap:8px}

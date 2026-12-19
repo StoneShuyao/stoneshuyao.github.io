@@ -32,7 +32,6 @@ figcaption{font-size:13.5px;text-align:center;color:var(--muted);line-height:1.4
 #soar figure{max-width:520px}
 #soar .picture{aspect-ratio:1.16;display:flex;align-items:center;justify-content:center}
 #soar .picture img{height:100%;object-fit:contain}
-footer.frame{margin-top:0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:14px;padding:20px 0 34px}
 #video-player{border:0;border-radius:8px;color:var(--body);background:var(--panel);width:min(94vw,1080px);max-width:none;max-height:95vh;max-height:95dvh;box-shadow:0 0 0 1px #80808044;padding:10px 16px 16px}
 #video-player::backdrop{background:rgb(0 12 24 / 70%)}
 #video-player .video-head{display:flex;gap:8px 15px;align-items:center;flex-wrap:wrap;margin-bottom:10px;font-size:15px}
