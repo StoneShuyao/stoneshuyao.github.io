@@ -1,45 +1,8 @@
-{% comment %}Isolate the provider's JavaScript and styles from the rest of the site.{% endcomment %}
-{% capture globe_document -%}
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="referrer" content="origin">
-  <base target="_blank">
-  <style>
-    :root{color-scheme:only light}
-    body{margin:0;overflow:hidden}
-    .mmvst_map{background:transparent}
-    .mmvst_map_f,.mmvst_map_b{filter:hue-rotate(6deg) saturate(.75) brightness(.9)}
-    .mmvst_ref_top{opacity:.3}
-    .mmvst_bottom_shadow{opacity:.4}
-    .mmvst_dots .clstr_old{fill:#d56635;stroke:#fff}
-    .mmvst_dots .clstr_new{fill:#ffcb05;stroke:#263c54}
-    @media (prefers-reduced-motion:reduce){
-      .mmvst_globe,.mmvst_map_f,.mmvst_map_b,.mmvst_dots{transform:none!important}
-    }
-  </style>
-</head>
-<body>
-  <script id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d={{ site.visitor_globe.key | url_encode }}"></script>
-  <script>
-    window.addEventListener('load', () => {
-      const link = document.getElementById('mmvst_a');
-      if (link) {
-        link.setAttribute('aria-label', 'Visitor map by MapMyVisitors');
-        link.rel = 'noopener noreferrer';
-      } else {
-        parent.postMessage('visitor-globe-unavailable', '{{ site.url }}');
-      }
-    });
-  </script>
-</body>
-</html>
-{%- endcapture %}
+{% comment %}The provider resolves protocol-relative requests using the frame's own URL.{% endcomment %}
 <div id="visitors" class="visitor-globe">
   <iframe title="Rotating globe of approximate visitor locations" width="200" height="220"
           sandbox="allow-scripts allow-popups" referrerpolicy="origin"
-          srcdoc="{{ globe_document | escape }}"></iframe>
+          src="{{ page.root }}assets/visitor-globe.html"></iframe>
   <a href="{{ site.visitor_globe.stats | escape }}" target="_blank" rel="noopener noreferrer">Visitor statistics</a>
 </div>
 <script>

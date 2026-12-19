@@ -6,6 +6,7 @@ permalink: /sitemap.xml
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   {% assign entries = site.html_pages | concat: site.projects | sort: 'url' -%}
   {% for entry in entries -%}
+  {% if entry.sitemap == false %}{% continue %}{% endif -%}
   <url><loc>{{ entry.url | absolute_url | xml_escape }}</loc></url>
   {% endfor -%}
 </urlset>

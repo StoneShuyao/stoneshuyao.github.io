@@ -1,0 +1,42 @@
+---
+layout: null
+permalink: /assets/visitor-globe.html
+sitemap: false
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,nofollow">
+  <title>Visitor globe</title>
+  <meta name="referrer" content="origin">
+  <base target="_blank">
+  <style>
+    :root{color-scheme:only light}
+    body{margin:0;overflow:hidden}
+    .mmvst_map{background:transparent}
+    .mmvst_map_f,.mmvst_map_b{filter:hue-rotate(6deg) saturate(.75) brightness(.9)}
+    .mmvst_ref_top{opacity:.3}
+    .mmvst_bottom_shadow{opacity:.4}
+    .mmvst_dots .clstr_old{fill:#d56635;stroke:#fff}
+    .mmvst_dots .clstr_new{fill:#ffcb05;stroke:#263c54}
+    @media (prefers-reduced-motion:reduce){
+      .mmvst_globe,.mmvst_map_f,.mmvst_map_b,.mmvst_dots{transform:none!important}
+    }
+  </style>
+</head>
+<body>
+  <script id="mmvst_globe" src="https://mapmyvisitors.com/globe.js?d={{ site.visitor_globe.key | url_encode }}"></script>
+  <script>
+    window.addEventListener('load', () => {
+      const link = document.getElementById('mmvst_a');
+      if (link) {
+        link.setAttribute('aria-label', 'Visitor map by MapMyVisitors');
+        link.rel = 'noopener noreferrer';
+      } else {
+        parent.postMessage('visitor-globe-unavailable', '{{ site.url }}');
+      }
+    });
+  </script>
+</body>
+</html>

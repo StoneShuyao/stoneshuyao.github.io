@@ -165,6 +165,7 @@ paths = NAVIGATION.map(&:last) + projects.map { |slug, _| "/projects/#{slug}/" }
 origin = production.fetch("url") + production.fetch("baseurl")
 site_title = CGI.escapeHTML(YAML.load_file("_config.yml").fetch("title"))
 verification = production.fetch("google_site_verification", "")
+globe_path = "assets/visitor-globe.html"
 summaries = paths.map do |path|
   html = File.read(File.join(site, path, "index.html"))
   head = html.split("</head>", 2).first
@@ -176,8 +177,10 @@ summaries = paths.map do |path|
   if release && path == "/"
     globe = production.fetch("visitor_globe")
     script = "https://mapmyvisitors.com/globe.js?d=#{globe.fetch('key')}"
-    abort "Missing or duplicate globe" unless html.scan(script).size == 1 && html.include?(globe.fetch("stats"))
-  elsif html.include?("mapmyvisitors.com/")
+    embed = File.read(File.join(site, globe_path))
+    abort "Invalid globe asset" unless embed.scan(script).size == 1 && embed.include?("noindex,nofollow")
+    abort "Missing or duplicate globe" unless html.scan(%(src="#{globe_path}")).size == 1 && html.include?(globe.fetch("stats"))
+  elsif html.include?("mapmyvisitors.com/") || html.include?(globe_path)
     abort "Unexpected visitor tracking on #{path}"
   end
   if path == "/"
@@ -214,7 +217,8 @@ if release
   downloads = papers.reject { |paper| paper["pending"] }.map { |paper| "assets/bib/#{paper.fetch('id')}.bib" }
   abort "Unexpected BibTeX files in release" unless Dir.glob("**/*.bib", base: site).sort == downloads.sort
   abort "Unexpected source maps in release" unless Dir.glob("**/*.map", base: site).empty?
-  abort "Unexpected HTML in release" unless Dir.glob("**/*.html", base: site).sort == paths.map { |path| path.delete_prefix("/") + "index.html" }.sort
+  pages = paths.map { |path| path.delete_prefix("/") + "index.html" }
+  abort "Unexpected HTML in release" unless Dir.glob("**/*.html", base: site).sort == (pages + [globe_path]).sort
   locations = File.read(File.join(site, "sitemap.xml")).scan(%r{<loc>([^<]+)</loc>}).flatten
   abort "Invalid sitemap" unless locations.sort == paths.map { |path| origin + path }.sort
   abort "Wrong sitemap in robots.txt" unless File.read(File.join(site, "robots.txt")).include?("Sitemap: #{origin}/sitemap.xml")
