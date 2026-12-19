@@ -2,7 +2,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 {% unless site.allow_indexing %}<meta name="robots" content="noindex,nofollow">{% endunless %}
-<title>{{ site.title | escape }} · {{ page.title | escape }}</title>
+<title>{{ site.title | escape }}{% unless page.url == '/' %} · {{ page.title | escape }}{% endunless %}</title>
+{%- if page.url == '/' and site.google_site_verification and site.google_site_verification != '' %}
+<meta name="google-site-verification" content="{{ site.google_site_verification | escape }}">
+{%- endif %}
 {% assign summary = page.description | default: site.description | strip | escape %}
 <meta name="description" content="{{ summary }}">
 {% if site.allow_indexing %}{% include sharing.liquid %}{% endif %}

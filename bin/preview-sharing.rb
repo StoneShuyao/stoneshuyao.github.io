@@ -15,7 +15,8 @@ examples = paths.map.with_index do |path, i|
   title = head[%r{<title>(.*?)</title>}, 1]
   url = URI(meta.fetch("og:url"))
   image = URI(meta.fetch("og:image")).path.delete_prefix("/")
-  options << %(<option value="page-#{i}">#{title.split(" · ").last}</option>)
+  label = path == "/" ? "About" : title.split(" · ").last
+  options << %(<option value="page-#{i}">#{label}</option>)
   <<~HTML
     <section id="page-#{i}" #{'hidden' unless i.zero?} lang="en">
       <h2 lang="zh">分享卡片</h2>

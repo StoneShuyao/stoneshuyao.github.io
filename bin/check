@@ -163,9 +163,18 @@ puts "Verified Awards with #{prizes.size} research awards and #{scholarships.siz
 # Check exactly the pages a visitor can reach from the navigation and project list.
 paths = NAVIGATION.map(&:last) + projects.map { |slug, _| "/projects/#{slug}/" }
 origin = production.fetch("url") + production.fetch("baseurl")
+site_title = CGI.escapeHTML(YAML.load_file("_config.yml").fetch("title"))
+verification = production.fetch("google_site_verification", "")
 summaries = paths.map do |path|
   html = File.read(File.join(site, path, "index.html"))
   head = html.split("</head>", 2).first
+  if path == "/"
+    abort "Wrong homepage title" unless head.scan(%r{<title>(.*?)</title>}).flatten == [site_title]
+  end
+  expected = release && path == "/" && !verification.empty? ? [CGI.escapeHTML(verification)] : []
+  unless head.scan(/<meta name="google-site-verification" content="([^"]*)"/).flatten == expected
+    abort "Unexpected Search Console verification tag on #{path}"
+  end
   meta = head.scan(/<meta (?:property|name)="([^"]+)" content="([^"]*)"/).to_h
   summary = meta.fetch("description")
   abort "Missing description for #{path}" if summary.strip.empty?

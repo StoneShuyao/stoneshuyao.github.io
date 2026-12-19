@@ -3,4 +3,6 @@ url: "https://stoneshuyao.github.io"
 baseurl: ""
 destination: _release
 allow_indexing: true
+# Search Console HTML tag: paste only the content value.
+google_site_verification: ""
 include: ["_pages", "_production"]
