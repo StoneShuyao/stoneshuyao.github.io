@@ -1,0 +1,29 @@
+{%- comment -%}The viewer uses src for the original. Width candidates keep the page light.{%- endcomment -%}
+{%- assign image = site.data.image_sizes[include.src] -%}
+{%- assign original = include.src | prepend: 'assets/' | prepend: page.root -%}
+{%- assign resized = include.src | remove: '.webp' | prepend: 'assets/thumbs/' | prepend: page.root -%}
+{%- if image and image.sizes.size > 0 -%}
+  {%- capture candidates -%}
+    {%- for width in image.sizes -%}
+      {{ resized }}-{{ width }}.webp {{ width }}w{% unless forloop.last %}, {% endunless %}
+    {%- endfor -%}
+    {%- if page.layout == 'project' %}, {{ original }} {{ image.width }}w{% endif -%}
+  {%- endcapture -%}
+  {%- if page.layout == 'project' -%}
+    {%- assign sizes = '(max-width: 635px) 92vw, (max-width: 940px) 90vw, 820px' -%}
+    {%- if include.src contains 'soar' -%}
+      {%- assign sizes = '(max-width: 635px) 92vw, 404px' -%}
+    {%- endif -%}
+  {%- elsif page.layout == 'projects' -%}
+    {%- if include.src == 'publications/locinav.webp' -%}
+      {%- assign sizes = '(max-width: 635px) 460px, 520px' -%}
+    {%- else -%}
+      {%- assign sizes = '(max-width: 635px) 350px, 282px' -%}
+    {%- endif -%}
+  {%- elsif include.src == 'publications/locinav.webp' or include.src == 'publications/motion-mllm.webp' -%}
+    {%- assign sizes = '(max-width: 635px) 56vw, (max-width: 940px) 258px, 302px' -%}
+  {%- else -%}
+    {%- assign sizes = '(max-width: 635px) 30vw, (max-width: 940px) 174px, 204px' -%}
+  {%- endif -%}
+{%- endif -%}
+<img {% if image %}width="{{ image.width }}" height="{{ image.height }}" {% endif %}{% if image.sizes.size > 0 %}sizes="{{ sizes }}" srcset="{{ candidates }}" {% endif %}src="{{ original | escape }}" alt="{{ include.alt | escape }}" decoding="async"{% unless include.eager %} loading="lazy"{% endunless %}>

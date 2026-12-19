@@ -1,0 +1,21 @@
+<aside aria-label="Office and contact information">
+  <img class="headshot" width="1280" height="1280" fetchpriority="high"
+       sizes="(max-width: 635px) min(40vw, 180px), (max-width: 760px) 233px, (max-width: 940px) 272px, 307px"
+       srcset="assets/thumbs/img/shuyao-shi-320.webp 320w, assets/thumbs/img/shuyao-shi-640.webp 640w, assets/img/{{ page.profile.image }} 1280w"
+       src="assets/img/{{ page.profile.image }}" alt="{{ site.title | escape }}">
+  <address>
+    <strong class="position">{{ page.profile.position | escape }}</strong>
+    <div class="unit">{{ page.profile.department | escape }}</div>
+    <div class="campus">{{ page.profile.campus | escape }}</div>
+    <div class="office">{{ page.profile.office | join: '<br>' }}</div>
+  </address>
+  <div class="social" role="group" aria-label="Contact and profiles">
+    {% for item in site.data.socials %}
+      <a aria-label="{{ item.label | escape }}" href="{{ item.url | escape }}"
+         {% if item.class %}class="{{ item.class }}"{% endif %}
+         {% if item.class == 'cv' %}target="_blank" rel="noopener"{% endif %}>
+        {% if item.icon %}{% include {{ item.icon }} %}{% else %}CV{% endif %}
+      </a>
+    {% endfor %}
+  </div>
+</aside>

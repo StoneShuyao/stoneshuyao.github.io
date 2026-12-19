@@ -1,0 +1,24 @@
+{%- assign paper = include.paper -%}
+{%- assign names = paper.authors | default: include.record.author_array -%}
+<p class="authors">
+  {%- if include.compact -%}<span class="byline" id="authors-{{ paper.id }}">{%- endif -%}
+  {%- for author in names -%}
+    {%- if paper.pending -%}
+      {%- assign name = author -%}
+    {%- else -%}
+      {%- assign name = author.first | append: ' ' | append: author.last -%}
+      {%- assign name = paper.author_names[name] | default: name -%}
+    {%- endif -%}
+    <span class="name">
+      {%- if include.compact and forloop.last and names.size > 1 -%}and&#32;{%- endif -%}
+      {%- if name == site.title -%}<b>{{ name | escape }}</b>{%- else -%}{{ name | escape }}{%- endif -%}
+      {%- if paper.mentor == name -%}<sup title="Mentor to the first author">‡</sup>
+      {%- elsif paper.co_primary and forloop.index <= paper.co_primary -%}<sup title="Co-primary author">*</sup>
+      {%- endif -%}
+      {%- unless forloop.last -%}{% unless include.compact and names.size == 2 %},{% endunless %}{%- endunless -%}
+    </span>{% unless forloop.last %}&#32;{% endunless %}
+  {%- endfor -%}
+  {%- if include.compact -%}
+    </span> <button class="more" type="button" aria-expanded="false" aria-controls="authors-{{ paper.id }}" hidden><span class="join">and </span><span class="label"></span></button>
+  {%- endif -%}
+</p>

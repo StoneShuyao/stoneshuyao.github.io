@@ -1,0 +1,55 @@
+.academic{padding:46px 0 0}
+:root{--muted:#545e69}
+@media screen{
+ :root[data-theme="dark"]{--muted:#b1bcc9}
+}
+h1{font-size:40px;line-height:1.18;font-weight:360;letter-spacing:-1.15px;margin-bottom:20px}
+section{display:grid;grid-template-columns:22% minmax(0,1fr);gap:32px;padding:28px 0 30px;border-top:1px solid var(--line);scroll-margin-top:12px}
+h2{font-weight:505;letter-spacing:-.4px;font-size:21px;line-height:1.3;text-wrap:balance}
+h3{font-weight:600;font-size:17px;letter-spacing:-.13px;line-height:1.5;text-wrap:pretty}
+ul{list-style:none;padding:0;margin:0}
+.entries,.roles{display:grid;gap:17px}
+.entries p{font-size:15.5px;font-style:italic;color:var(--muted);margin-top:1px;line-height:1.47;text-wrap:pretty}
+.courses a{margin-right:5px;white-space:nowrap;font-weight:560}
+.prizes h3{color:var(--award)}
+.prizes a{font-style:normal;white-space:nowrap;font-weight:480}
+.prizes a::before{content:"·";color:var(--muted);margin:0 8px 0 4px;display:inline-block}
+.roles ul,.mentoring{font-size:16px;line-height:1.55}
+.roles ul{margin-top:3px}
+.roles li{padding-left:14px;text-indent:-14px;text-wrap:pretty}
+.roles li+li{margin-top:2px}
+.mentoring p{max-width:77ch;text-wrap:pretty}
+.mentoring p+p{margin-top:9px}
+footer.frame{margin-top:0;display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);gap:10px;font-size:13.5px;line-height:1.5;padding:18px 0 34px}
+@media(max-width:940px){
+ h1{font-size:36px}
+ section{gap:24px;grid-template-columns:23% minmax(0,1fr)}
+ h2{font-size:20px}
+}
+@media(max-width:760px){
+ .academic{padding-top:30px}
+ h1{font-size:34px}
+ section{grid-template-columns:minmax(0,1fr);gap:16px;padding:22px 0 26px}
+ h2{font-size:21px}
+}
+@media(max-width:635px){
+ .academic{padding-top:24px}
+ h1{font-size:clamp(25px,7.6vw,33px);letter-spacing:-.8px;margin-bottom:16px}
+ section{padding:20px 0 23px;gap:14px}
+ h2{font-size:20px}
+ h3{font-size:16px;line-height:1.42}
+ .entries p{font-size:14.5px;margin-top:3px}
+ .entries{gap:15px}
+ .roles ul,.mentoring{font-size:15px}
+ .roles li+li{margin-top:5px}
+ .roles h3{margin-bottom:5px}
+ .courses a{margin-right:3px}
+ footer.frame{font-size:13px}
+}
+@media print{
+ header,footer.frame{display:none}
+ .academic.frame{width:100%;padding:0}
+ section{padding:16px 0}
+ h2,h3{break-after:avoid}
+ li,.roles>div{break-inside:avoid}
+}

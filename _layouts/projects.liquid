@@ -1,0 +1,36 @@
+---
+layout: default
+---
+<div class="frame projects-index">
+  <h1>{{ page.title | escape }}</h1>
+  {% assign projects = site.projects | sort: "order" %}
+  {% capture arrow %}<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10h13m-6-6 6 6-6 6"/></svg>{% endcapture %}
+  {% for project in projects %}
+    {% assign cover = site.data.papers_by_id[project.cover] %}
+    <section class="project" id="{{ project.slug }}" aria-labelledby="{{ project.slug }}-title">
+      <h2 id="{{ project.slug }}-title">
+        <a class="project-link" href="{{ project.slug }}/">{{ project.title | project_heading: arrow }}</a>
+      </h2>
+      <figure>
+        <button class="picture expand" type="button" aria-label="Enlarge {{ cover.name | escape }} figure" aria-haspopup="dialog" aria-controls="figure-full" data-paper="{{ cover.name | escape }}" data-description="{{ cover.caption | unnumbered_caption | escape }}">
+          {% assign src = cover.id | prepend: 'publications/' | append: '.webp' %}
+          {% include figure-image.liquid src=src alt=cover.alt eager=forloop.first %}
+        </button>
+      </figure>
+      <p class="summary">{{ project.description | escape }}</p>
+      <div class="papers">
+        <h3>Related papers</h3>
+        <ul>
+          {% for entry in project.papers %}
+            {% assign paper = site.data.papers_by_id[entry.id] %}
+            <li>
+              <a href="{{ page.root }}publications/#{{ paper.id }}" title="{{ paper.web_title | escape }}">{{ paper.name | escape }}</a>
+              <span class="topic">{{ entry.topic | escape }}</span>
+              <span class="venue">{{ paper.abbr | escape }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      </div>
+    </section>
+  {% endfor %}
+</div>

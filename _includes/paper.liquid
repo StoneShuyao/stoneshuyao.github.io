@@ -1,0 +1,45 @@
+{%- assign paper = include.paper -%}
+{%- assign record = include.record -%}
+{%- assign title = paper.web_title | escape -%}
+{%- assign citation = site.data.citations[record.key] -%}
+{%- assign abstract = site.data.abstracts[paper.id] -%}
+{%- assign compact = false -%}
+{%- if page.layout == 'publications' -%}
+  {%- assign compact = true -%}
+  {%- assign title = paper.web_title | keep_phrases: paper.nowrap -%}
+{%- endif -%}
+{%- capture badge -%}<a class="badge" href="{{ paper.venue_url | escape }}">{{ paper.abbr | escape }}</a>{%- endcapture -%}
+<article id="{{ paper.id }}" class="paper">
+  {% if compact %}
+    {{ badge }}
+  {% else %}
+    <figure>
+      <figcaption>{{ badge }}</figcaption>
+      <button class="picture expand" type="button" aria-label="Enlarge {{ paper.name | escape }} figure" aria-haspopup="dialog" aria-controls="figure-full" data-paper="{{ paper.name | escape }}" data-description="{{ paper.caption | escape }}">
+        {% assign src = paper.id | prepend: 'publications/' | append: '.webp' %}
+        {% include figure-image.liquid src=src alt=paper.alt %}
+      </button>
+    </figure>
+  {% endif %}
+  <div class="details">
+    <h3><a href="{{ page.root }}assets/pdf/{{ paper.id }}.pdf" target="_blank" rel="noopener">{{ title }}</a></h3>
+    {% include authors.liquid paper=paper record=record compact=compact %}
+    <div class="venue"><em>{{ paper.venue | escape }},&nbsp;{{ paper.year }}</em>{% if paper.award %}<span class="award">{% include icons/award.svg %}{{ paper.award | escape }}</span>{% endif %}</div>
+    <div class="links">
+      {% if abstract %}<button type="button" class="show-abs" aria-expanded="false" aria-controls="abs-{{ paper.id }}" title="Abstract">ABS</button>{% endif %}
+      <a href="{{ page.root }}assets/pdf/{{ paper.id }}.pdf" target="_blank" rel="noopener">PDF</a>
+      {% if citation %}<button type="button" class="show-bib" aria-expanded="false" aria-controls="bib-{{ paper.id }}"{% if paper.bib_note %} title="{{ paper.bib_note | escape }}"{% endif %}>BIB</button>{% endif %}
+      {% for link in paper.links %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endfor %}
+      {% if record.doi %}<a href="https://doi.org/{{ record.doi | escape }}">DOI</a>{% endif %}
+    </div>
+  </div>
+  {% if abstract %}
+    <p class="abstract" id="abs-{{ paper.id }}" hidden><strong>Abstract.</strong> {{ abstract | abstract_links }}</p>
+  {% endif %}
+  {% if citation %}
+    <div class="citation" id="bib-{{ paper.id }}" hidden>
+      <div class="citation-head"><b>BibTeX</b><button type="button" aria-live="polite">Copy</button><a href="{{ page.root }}assets/bib/{{ paper.id }}.bib" download>Download .bib</a></div>
+      <pre tabindex="0"><code>{{ citation | escape }}</code></pre>
+    </div>
+  {% endif %}
+</article>

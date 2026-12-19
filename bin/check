@@ -1,0 +1,201 @@
+#!/usr/bin/env ruby
+# Check generated content and local links without relying on any external services.
+require "cgi"
+require "yaml"
+require "json"
+
+Dir.chdir(File.expand_path("..", __dir__))
+papers = YAML.load_file("_data/papers.yml").values
+abstracts = JSON.parse(File.read("_data/abstracts.json"))
+abort "Duplicate paper ID" unless papers.map { |p| p.fetch("id") }.uniq.size == papers.size
+groups = papers.group_by { |paper| paper.fetch("year") }.sort.reverse
+selected = papers.select { |paper| paper["selected"] }
+abort "Usage: bin/check [--release]" unless ARGV.empty? || ARGV == ["--release"]
+release = ARGV == ["--release"]
+production = YAML.load_file("_config.production.yml")
+site = File.expand_path(release ? production.fetch("destination") : "_site")
+
+NAVIGATION = YAML.load_file("_data/navigation.yml").map { |item| [item.fetch("title"), item.fetch("path")] }
+
+def check_navigation(html, path)
+  abort "Legacy preview link in #{path}" if html.include?("-Preview.html")
+  tabs = html[/<div id="tabs"[^>]*>(.*?)<\/div>/m, 1].to_s
+  links = tabs.scan(/<a href="([^"]+)"([^>]*)>([^<]+)<\/a>/)
+  abort "Missing or duplicate active tab in #{path}" unless tabs.scan(/aria-current=/).length == 1
+  actual = links.map do |href, attrs, label|
+    folder = File.dirname("/#{path}")
+    target = href == "#top" ? folder : File.expand_path(href, folder)
+    url = target == "/" ? "/" : "#{target}/"
+    active = folder == target || (url != "/" && folder.start_with?(url))
+    abort "Wrong active tab in #{path}" unless attrs.include?("aria-current=") == active
+    [CGI.unescapeHTML(label), url]
+  end
+  abort "Navigation mismatch in #{path}" unless actual == NAVIGATION
+end
+
+def read_page(site, path)
+  file = File.join(site, path)
+  html = File.read(file)
+  abort "Template error in #{path}" if html.include?("Liquid error")
+  abort "Unexpected F1TENTH link in #{path}" if html.match?(%r{href="[^"]*f1tenth}i)
+  check_navigation(html, path)
+  urls = html.scan(/(?:href|src)="([^"]+)"/).flatten
+  html.scan(/<img\b[^>]*>/m).each do |tag|
+    abort "Missing image dimensions in #{path}" unless tag.match?(/width="\d+"/) && tag.match?(/height="\d+"/)
+    variants = tag[/srcset="([^"]+)"/, 1]
+    abort "Missing responsive images in #{path}. Run bin/thumbnails." unless variants
+    variants.split(",").each do |variant|
+      url, width = variant.split
+      abort "Invalid image width in #{path}" unless width&.match?(/\A[1-9]\d*w\z/)
+      urls << url
+    end
+  end
+  urls.uniq.each do |url|
+    next if url.match?(%r{\A(?:https?://|mailto:|data:)})
+    target, fragment = url.split("#", 2)
+    dest = target.empty? ? file : File.expand_path(target, File.dirname(file))
+    dest = File.join(dest, "index.html") if File.directory?(dest)
+    abort "Missing #{url} in #{path}" unless dest.start_with?(site + "/") && File.file?(dest)
+    abort "Missing anchor #{url} in #{path}" if fragment && !File.read(dest).include?(%(id="#{fragment}"))
+  end
+  html
+end
+
+{ "index.html" => selected, "publications/index.html" => groups.flat_map(&:last) }.each do |path, items|
+  html = read_page(site, path)
+  articles = html.scan(/<article id="([^"]+)" class="paper">(.*?)<\/article>/m)
+  abort "Wrong publication order in #{path}" unless articles.map(&:first) == items.map { |p| p.fetch("id") }
+  if path == "index.html"
+    abort "Selected publication figures missing" unless html.scan(/<figure>/).length == selected.length
+  else
+    abort "Unexpected publication figures" if html.include?("<figure>")
+    years = html.scan(/<h2 id="year-(\d{4})">/).flatten.map(&:to_i)
+    abort "Invalid year groups" unless years == groups.map(&:first)
+    abort "Missing bylines" unless html.scan(/class="byline"/).size == items.size
+  end
+  items.zip(articles).each do |paper, (id, block)|
+    abort "Missing abstract for #{id}" if abstracts.fetch(id).empty? || !block.include?(%(id="abs-#{id}"))
+    abort "Missing PDF for #{id}" unless block.include?("assets/pdf/#{id}.pdf")
+    bib = block[/<code>(.*?)<\/code>/m, 1]
+    download = File.join(site, "assets/bib/#{id}.bib")
+    if paper["pending"]
+      abort "Unexpected citation for #{id}" if bib || block.include?("show-bib") || File.exist?(download)
+    else
+      abort "Missing citation for #{id}" unless bib && block.include?("show-bib")
+      abort "Citation mismatch for #{id}" unless CGI.unescapeHTML(bib) == File.read(download)
+    end
+  end
+  puts "Verified #{path} with #{items.length} papers and #{items.count { |p| !p['pending'] }} citations."
+end
+
+projects = Dir.glob("_projects/*.md").map do |path|
+  [File.basename(path, ".md"), YAML.load_file(path)]
+end.sort_by { |_, item| item.fetch("order") }
+overview = read_page(site, "projects/index.html")
+sections = overview.scan(/<section class="project" id="([^"]+)"[^>]*>(.*?)<\/section>/m)
+abort "Wrong project order" if projects.empty? || sections.map(&:first) != projects.map(&:first)
+by_id = papers.to_h { |p| [p.fetch("id"), p] }
+projects.zip(sections).each do |(slug, project), (_, section)|
+  entries = project.fetch("papers")
+  ids = entries.map { |entry| entry.fetch("id") }
+  abort "Invalid paper list in #{slug}" if ids.empty? || ids.uniq != ids
+  abort "Missing project link for #{slug}" unless section.include?(%(href="#{slug}/"))
+  abort "Wrong related papers for #{slug}" unless section.scan(%r{href="\.\./publications/#([^"]+)"}).flatten == ids
+  html = read_page(site, "projects/#{slug}/index.html")
+  abort "Wrong project title for #{slug}" unless html.include?("<title>Shuyao Shi · #{CGI.escapeHTML(project.fetch('title'))}</title>")
+  articles = html.scan(/<article id="([^"]+)"[^>]*>(.*?)<\/article>/m)
+  abort "Wrong paper order in #{slug}" unless articles.map(&:first) == ids
+  entries.zip(articles).each do |entry, (id, block)|
+    paper = by_id.fetch(id)
+    abort "Missing links for #{id}" unless block.include?("publications/##{id}") && block.include?("assets/pdf/#{id}.pdf")
+    body = block[/<div class="abstract">(.*?)<\/div>/m, 1].to_s
+    plain = CGI.unescapeHTML(body.gsub(/<[^>]+>/, "")).delete_prefix("Abstract. ").split.join(" ")
+    abort "Abstract mismatch for #{id}" unless plain == abstracts.fetch(id).split(" Project Page: ").first.split.join(" ")
+    figures = entry.fetch("figures")
+    abort "Wrong figures for #{id}" unless figures.size.between?(1, 2) && block.scan(/<figure>/).size == figures.length
+    figures.each do |figure|
+      abort "Wrong image for #{id}" unless block.include?("assets/#{figure.fetch('src')}")
+      caption = figure.fetch("caption")
+      abort "Wrong caption for #{id}" if caption.match?(/\AFigures? \d/i) || !block.include?("<figcaption>#{CGI.escapeHTML(caption)}</figcaption>")
+    end
+    video = entry["local_video"] || entry["talk"] || paper.dig("links", "Video")
+    next unless video
+    abort "Missing video for #{id}" unless block.include?('class="play"') && block.include?(CGI.escapeHTML(video))
+    abort "Invalid YouTube ID for #{id}" unless entry["local_video"] || block.match?(/data-youtube="[\w-]{11}"/)
+  end
+  puts "Verified #{slug} with #{entries.length} papers and #{html.scan(/<figure>/).size} figures."
+end
+
+def academic_page(site, layout)
+  page = YAML.load_file("_pages/#{layout}.md")
+  html = read_page(site, "#{layout}/index.html")
+  abort "Wrong heading in #{layout}" unless html.include?("<h1>#{CGI.escapeHTML(page.fetch('title'))}</h1>")
+  cv = YAML.load_file("_data/socials.yml").find { |item| item["class"] == "cv" }.fetch("url")
+  abort "Missing CV in #{layout}" unless html.include?(%(href="../#{cv}"))
+  [page, html]
+end
+
+teaching, html = academic_page(site, "teaching-service")
+courses = teaching.fetch("courses")
+courses.each do |course|
+  link = %(<a href="#{CGI.escapeHTML(course.fetch('url'))}">#{course.fetch('code')}</a>)
+  abort "Missing course #{course['code']}" unless html.include?(link) && html.include?(CGI.escapeHTML(course.fetch("title")))
+end
+service = html[/<section id="service".*?<\/section>/m].to_s
+abort "Unexpected links in Professional Service" if service.include?("<a ")
+entries = teaching.fetch("service").flat_map { |group| group.fetch("entries") }
+abort "Incorrect service entries" unless service.scan(/<li>(.*?)<\/li>/).flatten.map { |v| CGI.unescapeHTML(v) } == entries
+mentored = teaching.fetch("mentoring").fetch("papers")
+abort "Incorrect mentoring links" unless html.scan(%r{href="\.\./publications/#([^"]+)"}).flatten == mentored
+puts "Verified Teaching & Service with #{courses.size} courses, #{entries.size} service entries and #{mentored.size} mentoring links."
+
+awards, html = academic_page(site, "awards")
+prizes = awards.fetch("research")
+scholarships = awards.fetch("scholarships")
+expected = prizes.map do |prize|
+  prize["paper"] ? by_id.fetch(prize["paper"]).fetch("award") : prize.fetch("title")
+end
+expected.concat(scholarships.map { |item| item.fetch("title") })
+abort "Incorrect award names or order" unless html.scan(/<h3>(.*?)<\/h3>/).flatten.map { |v| CGI.unescapeHTML(v) } == expected
+abort "Incorrect award links" unless html.scan(%r{href="\.\./publications/#([^"]+)"}).flatten == prizes.map { |item| item["paper"] }.compact
+puts "Verified Awards with #{prizes.size} research awards and #{scholarships.size} scholarships and honors."
+
+# Check exactly the pages a visitor can reach from the navigation and project list.
+paths = NAVIGATION.map(&:last) + projects.map { |slug, _| "/projects/#{slug}/" }
+origin = production.fetch("url") + production.fetch("baseurl")
+summaries = paths.map do |path|
+  html = File.read(File.join(site, path, "index.html"))
+  head = html.split("</head>", 2).first
+  meta = head.scan(/<meta (?:property|name)="([^"]+)" content="([^"]*)"/).to_h
+  summary = meta.fetch("description")
+  abort "Missing description for #{path}" if summary.strip.empty?
+  if release
+    url = origin + path
+    abort "Page hidden from search: #{path}" if head.include?("noindex")
+    unless head.scan(/<link rel="canonical" href="([^"]+)"/).flatten == [url] && meta["og:url"] == url
+      abort "Wrong public URL for #{path}"
+    end
+    abort "Missing sharing title for #{path}" if meta.fetch("og:title").strip.empty?
+    abort "Wrong sharing summary for #{path}" unless meta["og:description"] == summary
+    image = meta.fetch("og:image")
+    abort "Missing sharing image for #{path}" unless image.start_with?(origin + "/assets/") && File.file?(File.join(site, image.delete_prefix(origin)))
+    %w[title description image image:alt].each do |key|
+      abort "Card mismatch for #{path}" unless meta.fetch("og:#{key}") == meta.fetch("twitter:#{key}")
+    end
+  else
+    abort "Check preview indexing for #{path}" unless meta["robots"] == "noindex,nofollow" && !head.include?('rel="canonical"')
+  end
+  summary
+end
+abort "Duplicate page descriptions" if summaries.uniq.size != paths.size
+if release
+  abort "Missing .nojekyll" unless File.file?(File.join(site, ".nojekyll"))
+  downloads = papers.reject { |paper| paper["pending"] }.map { |paper| "assets/bib/#{paper.fetch('id')}.bib" }
+  abort "Unexpected BibTeX files in release" unless Dir.glob("**/*.bib", base: site).sort == downloads.sort
+  abort "Unexpected source maps in release" unless Dir.glob("**/*.map", base: site).empty?
+  abort "Unexpected HTML in release" unless Dir.glob("**/*.html", base: site).sort == paths.map { |path| path.delete_prefix("/") + "index.html" }.sort
+  locations = File.read(File.join(site, "sitemap.xml")).scan(%r{<loc>([^<]+)</loc>}).flatten
+  abort "Invalid sitemap" unless locations.sort == paths.map { |path| origin + path }.sort
+  abort "Wrong sitemap in robots.txt" unless File.read(File.join(site, "robots.txt")).include?("Sitemap: #{origin}/sitemap.xml")
+end
+puts "Verified #{paths.size} #{release ? 'public URLs, sharing cards and sitemap entries' : 'preview pages with indexing disabled'}."

@@ -1,0 +1,20 @@
+---
+layout: default
+---
+<div class="frame about">
+  <div class="intro">
+    <section class="bio" aria-labelledby="name">
+      <h1 id="name"><span class="latin"><b>{{ site.title | escape }}</b></span> <span id="han" lang="zh-CN">（{{ site.chinese_name }}）</span></h1>
+      <div class="copy">{{ content }}</div>
+    </section>
+    {% include profile.liquid %}
+    <section class="interests">
+      <h2>Research Interests</h2>
+      {% capture interests %}{% include research.md %}{% endcapture %}
+      {{ interests | markdownify }}
+    </section>
+  </div>
+  {% capture bio_highlights %}{% include highlights.md %}{% endcapture %}
+  {{ bio_highlights | markdownify | replace_first: '<p>', '<p class="highlights">' }}
+  {% if page.selected_papers %}{% include selected_papers.liquid %}{% endif %}
+</div>

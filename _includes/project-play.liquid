@@ -1,0 +1,7 @@
+{% if include.entry.local_video %}
+  {% assign video = page.root | append: 'assets/' | append: include.entry.local_video %}
+{% else %}
+  {% assign video = include.entry.talk | default: include.paper.links.Video %}
+  {% assign youtube = video | split: 'v=' | last | split: '/' | last | split: '&' | first | split: '?' | first %}
+{% endif %}
+<a class="play" href="{{ video | escape }}" target="_blank" rel="noopener" data-caption="{{ include.paper.name | escape }} · {{ include.entry.talk_title | default: 'Demo' | escape }}"{% unless include.entry.local_video %} data-youtube="{{ youtube | escape }}"{% endunless %}><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 1L11 6 2 11Z"/></svg>{% if include.entry.talk %}Conference talk{% else %}Video{% endif %}</a>

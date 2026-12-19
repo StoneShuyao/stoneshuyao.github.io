@@ -1,0 +1,16 @@
+_site/
+_release/
+.sass-cache/
+.jekyll-cache/
+.jekyll-metadata
+.bundle/
+vendor/
+.DS_Store
+*.log
+_previews/
+.env
+.env.*
+*.pem
+*.key
+*.p12
+*.pfx

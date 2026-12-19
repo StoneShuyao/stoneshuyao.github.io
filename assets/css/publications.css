@@ -1,0 +1,64 @@
+.publication-list{padding-top:46px}
+.badge{display:block;margin-top:2px;align-self:start;font-weight:620;text-align:center;font-size:14px;line-height:24px;border-radius:4px;background:var(--badge);color:#fff;box-shadow:0 1px 3px #0002;letter-spacing:.08px;white-space:nowrap}
+.badge:hover,.badge:focus-visible{background:var(--badge-hover);text-decoration:none}
+h3 a span{white-space:nowrap}
+/* Display years use the conference edition, independently of any preprint. */
+:root{--year:#90969e;--muted:#606972}
+@media screen{
+ :root[data-theme="dark"]{--year:#89939e;--muted:#abb8c7}
+}
+.page-heading{display:flex;align-items:baseline;justify-content:space-between;gap:7px 10px;flex-wrap:wrap;padding-bottom:18px}
+.page-heading .author-notes{flex-basis:100%}
+h1{font-size:40px;line-height:1.18;font-weight:360;letter-spacing:-1.15px}
+.scholar{display:inline-flex;gap:7px;align-items:center;font-size:15px;font-weight:460}
+.scholar svg{height:1.36em;width:1.36em}
+.year-group{position:relative;border-top:1px solid var(--line);padding:26px 0 30px}
+.year-group h2{position:absolute;top:20px;right:0;color:var(--year);font-size:40px;font-weight:300;letter-spacing:-1.2px;line-height:1.1}
+/* Reserve the rightmost sixth for the year across the entire publication list. */
+.paper{margin-inline-end:calc(100% / 6);display:grid;grid-template-columns:130px minmax(0,1fr);column-gap:34px;scroll-margin-top:18px}
+.paper-row+.paper-row{margin-top:32px}
+.details{min-width:0;container-type:inline-size}
+.authors{line-height:1.52}
+.name:not([hidden]){display:inline-block;white-space:nowrap}
+.authors.measuring{white-space:nowrap}
+.more{padding:0;min-height:24px;min-width:24px;border:0;background:transparent;color:var(--muted);white-space:nowrap}
+.more .label{text-decoration:underline dashed;text-decoration-thickness:1px;text-underline-offset:4px}
+.more .join{color:var(--body)}
+.more:is(:focus-visible,:hover){color:var(--link)}
+.more[aria-expanded=true]{font-size:.94em;margin-left:4px}
+@media(max-width:940px){
+ .paper{grid-template-columns:116px minmax(0,1fr);column-gap:24px}
+ .badge{font-size:13px}
+ h1{font-size:36px}
+ .year-group h2{font-size:36px}
+}
+@media(max-width:760px){
+ .publication-list{padding-top:30px}
+ .page-heading{padding-bottom:18px}
+ h1{font-size:34px}
+ .year-group{padding:23px 0 25px}
+ .year-group h2{font-size:31px;top:20px}
+ .paper{grid-template-columns:103px minmax(0,1fr);column-gap:20px}
+ .paper-row+.paper-row{margin-top:26px}
+ h3{font-size:17px}
+ .badge{font-size:12.5px;line-height:22px}
+ .venue,.authors,.award{font-size:14px}
+ .links :is(a,button){padding:4px 10px}
+}
+@media(max-width:635px){
+ .publication-list{padding-top:24px}
+ .page-heading{padding-bottom:16px;align-items:center}
+ h1{font-size:clamp(25px,7.6vw,33px);letter-spacing:-.8px}
+ .scholar{font-size:13px;gap:5px}
+ .paper{display:block;margin-inline-end:0}
+ .badge{margin:0 0 10px;width:105px}
+ .year-group{padding:21px 0 23px}
+ .year-group h2{top:17px;font-size:28px}
+}
+@media print{
+ header,footer,.more,.scholar,.links{display:none}
+ .authors .name[hidden]{display:inline-block;white-space:nowrap}
+ .paper{break-inside:avoid}
+ .year-group h2{break-after:avoid}
+}
+footer{margin-top:0}

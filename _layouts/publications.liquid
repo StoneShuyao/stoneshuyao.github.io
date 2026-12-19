@@ -1,0 +1,22 @@
+---
+layout: default
+---
+<div class="frame publication-list">
+  <div class="page-heading">
+    <h1>{{ page.title | escape }}</h1>
+    {% assign scholar = site.data.socials | where: 'label', 'Google Scholar' | first %}
+    {% if scholar %}
+      <a class="scholar" href="{{ scholar.url | escape }}">{% include icons/google-scholar.svg %}Google Scholar</a>
+    {% endif %}
+    {% include author-notes.liquid %}
+  </div>
+  {% assign years = site.data.papers | group_by_exp: 'row', 'row[1].year' | sort: 'name' | reverse %}
+  {% for year in years %}
+    <section class="year-group" aria-labelledby="year-{{ year.name }}">
+      <h2 id="year-{{ year.name }}">{{ year.name }}</h2>
+      {% for pair in year.items %}
+        <div class="paper-row">{% include publication-entry.liquid pair=pair %}</div>
+      {% endfor %}
+    </section>
+  {% endfor %}
+</div>

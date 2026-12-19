@@ -1,0 +1,43 @@
+---
+layout: default
+---
+<div class="frame academic" id="teaching-service">
+  <h1>{{ page.title | escape }}</h1>
+  <section id="teaching" aria-labelledby="courses-heading">
+    <h2 id="courses-heading">Teaching</h2>
+    <ul class="entries courses">
+      {% for course in page.courses %}
+        <li>
+          <h3><a href="{{ course.url | escape }}">{{ course.code | escape }}</a> {{ course.title | escape }}</h3>
+          <p>{{ course.details | escape }}</p>
+        </li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section id="service" aria-labelledby="service-heading">
+    <h2 id="service-heading">Professional Service</h2>
+    <div class="roles">
+      {% for group in page.service %}
+        <div>
+          <h3>{{ group.role | escape }}</h3>
+          <ul>
+            {% for entry in group.entries %}<li>{{ entry | escape }}</li>{% endfor %}
+          </ul>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+  <section id="mentoring" aria-labelledby="mentoring-heading">
+    <h2 id="mentoring-heading">Research Mentoring</h2>
+    <div class="mentoring">
+      <p>{{ page.mentoring.description | escape }}</p>
+      {% assign links = "" | split: "," %}
+      {% for id in page.mentoring.papers %}
+        {% assign paper = site.data.papers_by_id[id] %}
+        {% capture link %}<a href="{{ page.root }}publications/#{{ paper.id }}">{{ paper.name | escape }}</a>&nbsp;({{ paper.abbr | split: '’' | first | escape }}){% endcapture %}
+        {% assign links = links | push: link %}
+      {% endfor %}
+      <p>My mentees were the first authors of {{ links | array_to_sentence_string }}.</p>
+    </div>
+  </section>
+</div>

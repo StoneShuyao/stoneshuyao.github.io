@@ -1,0 +1,14 @@
+<script defer src="{{ page.root }}assets/js/navigation.js"></script>
+{% if page.layout == "about" or page.layout == "projects" or page.layout == "project" %}
+  {% include figure-viewer.liquid %}
+  <script defer src="{{ page.root }}assets/js/figures.js"></script>
+{% endif %}
+{% if page.layout == "project" %}
+  {% include project-video.liquid %}
+  <script defer src="{{ page.root }}assets/js/project-video.js"></script>
+{% elsif page.layout == "publications" %}
+  <script defer src="{{ page.root }}assets/js/bylines.js"></script>
+{% endif %}
+{% if page.layout == "about" or page.layout == "publications" %}
+  <script defer src="{{ page.root }}assets/js/papers.js"></script>
+{% endif %}

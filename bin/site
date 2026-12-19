@@ -1,0 +1,42 @@
+#!/bin/bash
+set -euo pipefail
+cd "$(dirname "$0")/.."
+# A normal Ruby installation with Bundler also works outside this workspace.
+if ! ruby -e 'exit(RUBY_VERSION.to_i >= 3)' 2>/dev/null; then
+  for dir in /opt/homebrew/opt/ruby/bin /opt/homebrew/Library/Homebrew/vendor/portable-ruby/current/bin /opt/homebrew/Library/Homebrew/vendor/portable-ruby/*/bin; do
+    if [ -x "$dir/ruby" ] && "$dir/ruby" -e 'exit(RUBY_VERSION.to_i >= 3)'; then
+      export PATH="$dir:$PATH"
+      break
+    fi
+  done
+fi
+tools="$(cd .. && pwd)/.homepage-tools"
+if [ -d "$tools" ]; then
+  export BUNDLE_PATH="$tools/gems" BUNDLE_USER_HOME="$tools/bundler"
+fi
+if [ "$(uname -s)" = Darwin ] && [ -f /etc/ssl/cert.pem ]; then
+  export SSL_CERT_FILE="${SSL_CERT_FILE:-/etc/ssl/cert.pem}"
+  export BUNDLE_SSL_CA_CERT="${BUNDLE_SSL_CA_CERT:-$SSL_CERT_FILE}"
+fi
+case "${1:-preview}" in
+  install) exec ruby -S bundle install ;;
+  build) exec ruby -S bundle exec jekyll build --trace ;;
+  release)
+    JEKYLL_ENV=production ruby -S bundle exec jekyll build --trace --config _config.yml,_config.production.yml
+    touch _release/.nojekyll
+    cp LICENSE _release/assets/al-folio-LICENSE.txt
+    ruby bin/check --release
+    ruby bin/preview-sharing.rb
+    ;;
+  preview|serve)
+    ruby -S bundle exec jekyll build --trace
+    ruby bin/preview-redirects.rb
+    ruby bin/inline-preview.rb
+    ruby bin/preview-sharing.rb
+    if [ "${1:-preview}" = serve ]; then
+      exec python3 bin/serve.py
+    fi
+    ;;
+  audit) exec ruby -S bundle exec al-folio upgrade overrides audit ;;
+  *) echo "Usage: bin/site [install|build|preview|serve|release|audit]" >&2; exit 2 ;;
+esac

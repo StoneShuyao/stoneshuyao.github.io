@@ -1,0 +1,6 @@
+# Overlay for the public site only. See bin/site release.
+url: "https://stoneshuyao.github.io"
+baseurl: ""
+destination: _release
+allow_indexing: true
+include: ["_pages", "_production"]

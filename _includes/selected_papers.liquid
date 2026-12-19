@@ -1,0 +1,9 @@
+<section id="publications" aria-labelledby="pub-title">
+  <h2 id="pub-title">Selected Publications</h2>
+  {% include author-notes.liquid %}
+  {% for pair in site.data.papers %}
+    {% if pair[1].selected %}
+      <div class="selection">{% include publication-entry.liquid pair=pair %}</div>
+    {% endif %}
+  {% endfor %}
+</section>

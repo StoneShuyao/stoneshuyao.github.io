@@ -1,0 +1,65 @@
+title: Shuyao Shi
+first_name: Shuyao
+last_name: Shi
+chinese_name: 石书尧
+lang: en
+description: "Shuyao Shi (石书尧) is a postdoctoral research fellow at the University of Michigan, Ann Arbor, working on mobile computing, intelligent sensing, and embodied AI."
+url: ""
+baseurl: ""
+max_width: 970px
+theme: al_folio_core
+include: ["_pages"]
+exclude: [bin, README.md, Gemfile, Gemfile.lock, LICENSE, vendor, .bundle]
+plugins:
+  - al_folio_core
+  - jekyll-scholar
+  - al_folio_upgrade
+
+al_folio:
+  api_version: 1
+  style_engine: tailwind
+  tailwind:
+    version: 4.1.18
+    preflight: false
+    css_entry: assets/tailwind/app.css
+  distill:
+    engine: distillpub-template
+    source: al-org-dev/distill-template#al-folio
+    allow_remote_loader: false
+  compat:
+    bootstrap:
+      enabled: false
+
+collections:
+  projects:
+    output: true
+    permalink: /projects/:name/
+defaults:
+  - scope:
+      path: ""
+      type: projects
+    values:
+      layout: project
+      root: "../../"
+
+scholar:
+  source: /_bibliography/
+  bibliography: papers.bib
+  bibliography_template: bib
+  bibliography_list_tag: div
+  bibliography_item_tag: div
+  bibliography_class: bibliography
+  bibtex_filters: []
+  last_name: [Shi]
+  first_name: [Shuyao]
+  style: apa
+  locale: en
+  query: "@*"
+  group_by: none
+
+kramdown:
+  smart_quotes: ["apos", "apos", "quot", "quot"]
+  auto_ids: false
+
+# Keep local previews out of search results.
+allow_indexing: false

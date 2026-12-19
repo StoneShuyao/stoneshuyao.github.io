@@ -1,0 +1,7 @@
+{% assign paper = include.pair[1] %}
+{% if paper.pending %}
+  {% include paper.liquid paper=paper %}
+{% else %}
+  {% assign citation_key = include.pair[0] %}
+  {% bibliography --query @*[key={{citation_key}}] --group_by none %}
+{% endif %}

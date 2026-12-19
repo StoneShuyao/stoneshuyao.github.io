@@ -1,0 +1,60 @@
+.projects-index{padding:46px 0 0}
+:root{--muted:#5c6672}
+@media screen{
+ :root[data-theme="dark"]{--muted:#b1bcc9}
+}
+h1{font-size:40px;line-height:1.18;font-weight:360;letter-spacing:-1.15px;margin-bottom:20px}
+.project{border-top:1px solid var(--line);padding:32px 0 33px;display:grid;grid-template-columns:29% minmax(0,1fr);column-gap:42px;grid-template-areas:"visual title" "visual text" "visual papers";scroll-margin-top:12px}
+.project figure{grid-area:visual;margin:0;align-self:center}
+.project h2{grid-area:title;font-size:22px;font-weight:540;line-height:1.32;letter-spacing:-.35px}
+.project-link{color:inherit}
+.project-link svg{display:inline-block;vertical-align:-.07em;width:.88em;height:.88em;margin-left:.24em;fill:none;stroke:var(--link);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.project-link:hover{color:var(--link);text-decoration:none}
+.project h2 span{white-space:nowrap}
+.summary{grid-area:text;margin-top:10px;font-size:15.8px;line-height:1.54;text-wrap:pretty}
+.project .papers{grid-area:papers;min-width:0;margin:15px 0 0}
+h3{font-size:14.5px;line-height:1.5;font-weight:570}
+ul{list-style:none;padding:0;margin:4px 0 0}
+li{display:grid;grid-template-columns:110px 1fr max-content;align-items:baseline;gap:0 14px;padding:3px 0;line-height:1.45;font-size:14.5px}
+.topic{text-wrap:pretty}
+li a{font-weight:535;width:fit-content}
+.venue{white-space:nowrap;color:var(--muted);font-size:13.5px;font-variant-numeric:tabular-nums}
+.picture{display:block;overflow:hidden;width:100%;border-radius:5px;cursor:zoom-in;background:#fff;border:0;padding:0}
+.picture img{display:block;width:100%;height:auto}
+#spatial-navigation .picture{position:relative;width:92%;margin:auto;aspect-ratio:1.265}
+#spatial-navigation .picture img{position:absolute;top:0;left:0;width:200%;max-width:none}
+#cooperative-sensing .picture{padding:5px}
+#roadside-infrastructure .picture{width:90%;margin:auto}
+footer.frame{margin-top:0;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:10px;font-size:13.5px;line-height:1.5;padding:18px 0 34px}
+@media(max-width:940px){
+ h1{font-size:36px}
+ .project{grid-template-columns:28% minmax(0,1fr);column-gap:27px;padding:26px 0}
+ .project h2{font-size:20px}
+ .summary{font-size:15.5px}
+ li{grid-template-columns:101px 1fr max-content;gap:0 10px;font-size:14px}
+ .venue{font-size:13px}
+}
+@media(max-width:760px){
+ .projects-index{padding-top:30px}
+ h1{font-size:34px}
+ .project{grid-template-columns:31% minmax(0,1fr);column-gap:22px;grid-template-areas:"visual title" "visual text" "papers papers"}
+ .summary{font-size:15px}
+}
+@media(max-width:635px){
+ .projects-index{padding-top:24px}
+ h1{font-size:clamp(25px,7.6vw,33px);letter-spacing:-.8px;margin-bottom:16px}
+ .project{grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "visual" "text" "papers";padding:22px 0 24px}
+ .project h2{font-size:19px}
+ .project figure{margin:14px auto 0;width:min(96%,350px)}
+ #spatial-navigation .picture{width:min(69%,230px)}
+ #roadside-infrastructure .picture{width:min(75%,242px)}
+ .summary{margin-top:13px}
+ .project .papers{margin-top:12px}
+}
+@media(max-width:550px){
+ li{grid-template-columns:minmax(0,1fr) max-content;padding:4px 0;font-size:14.5px}
+ li .topic{grid-row:2;grid-column:1/-1;font-size:14px}
+ li .venue{grid-column:2;grid-row:1}
+}
+
+@media print{header,footer.frame{display:none}.project{break-inside:avoid}}

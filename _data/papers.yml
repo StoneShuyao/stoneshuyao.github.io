@@ -1,0 +1,202 @@
+locinav:
+  id: locinav
+  year: 2027
+  name: LociNav
+  selected: true
+  pending: true
+  title: 'LociNav: Pose-Indexed Visual Caching and Retrieval for Iterative Object-Goal Navigation'
+  authors:
+  - Shuyao Shi
+  - Kang G. Shin
+  abbr: ICLR’27
+  venue_url: https://iclr.cc/Conferences/2027
+  venue: 15th International Conference on Learning Representations (ICLR)
+  caption: Project teaser · 00:53
+  alt: The robot follows its stored route back to the armchair. Its current view of the yellow pillow matches the retrieved view.
+  links:
+    Project Page: https://stoneshuyao.github.io/locinav/
+    Video: https://stoneshuyao.github.io/locinav/assets/teaser.mp4
+  nowrap:
+  - Pose-Indexed
+  - Object-Goal Navigation
+
+shi2026feeling:
+  id: motion-mllm
+  year: 2027
+  name: Motion-MLLM
+  selected: true
+  bib_note: Google Scholar BibTeX (arXiv preprint)
+  author_names:
+    Kang G Shin: Kang G. Shin
+  abbr: ICLR’27
+  venue_url: https://iclr.cc/Conferences/2027
+  venue: 15th International Conference on Learning Representations (ICLR)
+  caption: Project teaser · 00:08
+  alt: After turning right by 90 degrees, the robot infers that the unseen chair is two meters to its left from video and inertial measurements.
+  links:
+    Project Page: https://stoneshuyao.github.io/feeling-the-space/
+    Video: https://stoneshuyao.github.io/feeling-the-space/assets/teaser.mp4
+    arXiv: https://arxiv.org/abs/2603.17980
+  nowrap:
+  - Egomotion-Aware
+  - 3D Scene Understanding
+
+heven:
+  id: heven
+  year: 2027
+  name: HEVEN
+  selected: true
+  pending: true
+  title: 'HEVEN: Small Object Search and Navigation on VLM-Based Autonomous Mobile Systems'
+  authors:
+  - Chen Bian
+  - Shuyao Shi
+  - Haoming Wang
+  - Qiyao Xue
+  - Jingfei Xia
+  - Jiahe Cui
+  - Wei Gao
+  - Guoliang Xing
+  - Zhenyu Yan
+  mentor: Shuyao Shi
+  abbr: SenSys’27
+  venue_url: https://sensys.acm.org/2027/
+  venue: ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems (SenSys)
+  caption: Figure 1 · Search strategies
+  alt: Three ways to search for a mug in a room, using no memory, flat memory, or the hierarchical scene memory in HEVEN.
+  nowrap:
+  - VLM-Based
+
+ren2025unisense:
+  id: unisense
+  name: UniSense
+  year: 2025
+  abbr: MobiSys’25
+  venue_url: https://www.sigmobile.org/mobisys/2025/
+  venue: 23rd ACM International Conference on Mobile Systems, Applications, and Services (MobiSys)
+  links:
+    Code: https://github.com/LetStarFly/UniSense
+  nowrap:
+  - Spatial-Uncertainty-Aware
+  - Autonomous Driving
+
+shi2024soar:
+  id: soar
+  year: 2024
+  name: Soar
+  selected: true
+  display_title: 'Soar: Design and Deployment of a Smart Roadside Infrastructure System for Autonomous Driving'
+  co_primary: 4
+  abbr: MobiCom’24
+  venue_url: https://www.sigmobile.org/mobicom/2024/
+  venue: 30th Annual International Conference on Mobile Computing and Networking (MobiCom)
+  award: Best Artifact Award Runner-Up
+  caption: Figures 7 and 8 · Campus deployment and hardware
+  alt: The two Soar deployment clusters with 18 nodes on campus, above photographs of the sensor installation on a lamppost and the equipment
+    inside the Soar box.
+  links:
+    Code: https://github.com/StoneShuyao/Soar-Smart-Roadside-Infrastructure-System
+  nowrap:
+  - Autonomous Driving
+
+cui2024vilam:
+  id: vilam
+  year: 2024
+  name: VILAM
+  selected: true
+  display_title: 'VILAM: Infrastructure-Assisted 3D Visual Localization and Mapping for Autonomous Driving'
+  mentor: Shuyao Shi
+  abbr: NSDI’24
+  venue_url: https://www.usenix.org/conference/nsdi24
+  venue: 21st USENIX Symposium on Networked Systems Design and Implementation (NSDI)
+  caption: USENIX NSDI 2024 · System overview
+  alt: VILAM combines roadside LiDAR measurements with a vehicle SLAM map to correct cumulative drift.
+  links:
+    Video: https://www.youtube.com/watch?v=lTlqDNipDVE
+  nowrap:
+  - Infrastructure-Assisted
+  - Autonomous Driving
+
+he2023vimap:
+  id: vi-map
+  name: VI-Map
+  year: 2023
+  abbr: MobiCom’23
+  venue_url: https://www.sigmobile.org/mobicom/2023/
+  venue: 29th Annual International Conference on Mobile Computing and Networking (MobiCom)
+  award: Best Community Contribution Award
+  links:
+    Video: https://youtu.be/p2RO65R5Ezg
+    Code: https://github.com/yuzehh/VI-Map
+  nowrap:
+  - VI-Map
+  - Infrastructure-Assisted
+  - Real-Time
+  - Autonomous Driving
+
+he2023towards:
+  id: vibvoice
+  year: 2023
+  abbr: MobiSys’23
+  venue_url: https://www.sigmobile.org/mobisys/2023/
+  venue: 21st ACM International Conference on Mobile Systems, Applications, and Services (MobiSys)
+  links:
+    Video: https://www.youtube.com/watch?v=8_-s_C_NGRI
+    Code: https://github.com/CUHK-AIoT-Sensing/Earable
+  nowrap:
+  - Bone-Conducted
+  - Head-Mounted
+
+jiang2023coedge:
+  id: coedge
+  name: CoEdge
+  year: 2023
+  co_primary: 2
+  abbr: IPSN’23
+  venue_url: https://ipsn.acm.org/2023/
+  venue: 22nd ACM/IEEE International Conference on Information Processing in Sensor Networks (IPSN)
+  nowrap:
+  - Real-Time
+
+yang2023wave:
+  id: wave-for-safe
+  year: 2023
+  co_primary: 2
+  abbr: MobiHoc’23
+  venue_url: https://www.sigmobile.org/mobihoc/2023/
+  venue: 24th International Symposium on Theory, Algorithmic Foundations, and Protocol Design for Mobile Networks and Mobile Computing (MobiHoc)
+  nowrap:
+  - Wave-for-Safe
+  - Multisensor-based
+
+shi2022vips:
+  id: vips
+  year: 2022
+  name: VIPS
+  selected: true
+  display_title: 'VIPS: Real-Time Perception Fusion for Infrastructure-Assisted Autonomous Driving'
+  abbr: MobiCom’22
+  venue_url: https://www.sigmobile.org/mobicom/2022/
+  venue: 28th Annual International Conference on Mobile Computing and Networking (MobiCom)
+  award: Best Paper Award Runner-Up
+  caption: Figure 1 · Infrastructure-assisted perception fusion
+  alt: Vehicle and infrastructure LiDAR point clouds are combined to detect a vehicle in a blind spot.
+  links:
+    Video: https://www.youtube.com/watch?v=zW4oi_EWOu0
+  nowrap:
+  - Real-Time
+  - Infrastructure-Assisted
+  - Autonomous Driving
+
+shuai2021millieye:
+  id: millieye
+  name: milliEye
+  year: 2021
+  abbr: IoTDI’21
+  venue_url: https://conferences.computer.org/iotDI/2021/
+  venue: ACM/IEEE International Conference on Internet of Things Design and Implementation (IoTDI)
+  award: Best Student Paper Award
+  links:
+    Code: https://github.com/sxontheway/milliEye
+  nowrap:
+  - Object Detection

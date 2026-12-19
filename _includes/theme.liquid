@@ -1,0 +1,36 @@
+<script>
+(() => {
+  const key = 'shuyao-homepage-theme';
+  const system = window.matchMedia('(prefers-color-scheme: dark)');
+  const root = document.documentElement;
+  let choice, button;
+  try { choice = localStorage.getItem(key); } catch {}
+  function render() {
+    const dark = choice === 'dark' || (choice !== 'light' && system.matches);
+    root.dataset.theme = dark ? 'dark' : 'light';
+    if (button) {
+      button.title = dark ? 'Switch to light mode' : 'Switch to dark mode';
+      button.setAttribute('aria-label', button.title);
+    }
+  }
+  render();
+  document.addEventListener('DOMContentLoaded', () => {
+    button = document.getElementById('theme-toggle');
+    render();
+    button.hidden = false;
+    button.addEventListener('click', () => {
+      choice = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      render();
+      try { localStorage.setItem(key, choice); } catch {}
+    });
+  });
+  if (system.addEventListener) system.addEventListener('change', render);
+  else if (system.addListener) system.addListener(render);
+  window.addEventListener('storage', event => {
+    if (event.key === key || event.key === null) {
+      choice = event.newValue;
+      render();
+    }
+  });
+})();
+</script>

@@ -1,0 +1,22 @@
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+{% unless site.allow_indexing %}<meta name="robots" content="noindex,nofollow">{% endunless %}
+<title>{{ site.title | escape }} · {{ page.title | escape }}</title>
+{% assign summary = page.description | default: site.description | strip | escape %}
+<meta name="description" content="{{ summary }}">
+{% if site.allow_indexing %}{% include sharing.liquid %}{% endif %}
+<link rel="icon" href="{{ page.root }}favicon.ico" type="image/x-icon" sizes="16x16 32x32">
+{% include theme.liquid %}
+<link rel="stylesheet" href="{{ page.root }}assets/css/site.css">
+{% if page.layout == 'about' or page.layout == 'publications' %}
+  <link rel="stylesheet" href="{{ page.root }}assets/css/papers.css">
+{% endif %}
+{% if page.layout == 'about' or page.layout == 'projects' or page.layout == 'project' %}
+  <link rel="stylesheet" href="{{ page.root }}assets/css/figures.css">
+{% endif %}
+{% case page.layout %}
+  {% when 'about' %}<link rel="stylesheet" href="{{ page.root }}assets/css/profile.css">
+  {% when 'teaching-service', 'awards' %}<link rel="stylesheet" href="{{ page.root }}assets/css/academic.css">
+  {% when 'publications', 'projects', 'project' %}<link rel="stylesheet" href="{{ page.root }}assets/css/{{ page.layout }}.css">
+{% endcase %}

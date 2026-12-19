@@ -1,0 +1,19 @@
+{%- assign canonical = page.url | absolute_url | escape -%}
+{%- assign about = site.pages | where: "layout", "about" | first -%}
+{%- assign portrait = about.profile.image | prepend: "/assets/img/" | absolute_url | escape -%}
+{%- capture share_title -%}
+  {{- site.title | escape }} · {% if page.layout == 'about' %}{{ about.profile.campus | escape }}{% else %}{{ page.title | escape }}{% endif -%}
+{%- endcapture -%}
+<link rel="canonical" href="{{ canonical }}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{ site.title | escape }}">
+<meta property="og:url" content="{{ canonical }}">
+<meta property="og:title" content="{{ share_title }}">
+<meta property="og:description" content="{{ summary }}">
+<meta property="og:image" content="{{ portrait }}">
+<meta property="og:image:alt" content="Portrait of {{ site.title | escape }}">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="{{ share_title }}">
+<meta name="twitter:description" content="{{ summary }}">
+<meta name="twitter:image" content="{{ portrait }}">
+<meta name="twitter:image:alt" content="Portrait of {{ site.title | escape }}">

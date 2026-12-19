@@ -1,0 +1,41 @@
+#!/usr/bin/env python3
+"""Refresh responsive WebP previews after changing a source image. Requires libwebp tools."""
+import json
+from pathlib import Path
+import re
+from shutil import which
+import subprocess
+
+root = Path(__file__).resolve().parents[1]
+assets = root / "assets"
+for executable in ("cwebp", "webpinfo"):
+    if not which(executable):
+        raise SystemExit(f"Missing {executable}. Install the WebP command line tools first.")
+
+
+def preview(source, width):
+    dest = assets / "thumbs" / source.parent.name / f"{source.stem}-{width}.webp"
+    dest.parent.mkdir(exist_ok=True, parents=True)
+    subprocess.run(["cwebp", "-quiet", "-q", "90", "-m", "6", "-sharp_yuv",
+                    "-resize", str(width), "0", str(source), "-o", str(dest)], check=True)
+
+
+manifest = {}
+for group in ("publications", "projects"):
+    for src in sorted((assets / group).glob("*.webp")):
+        info = subprocess.check_output(["webpinfo", str(src)], text=True)
+        width, height = map(int, re.search(r"Width:\s*(\d+)\s+Height:\s*(\d+)", info).groups())
+        # Teasers use twice the visible width. A detail page also reuses the Soar cover.
+        sizes = [320, 640] if group == "publications" else []
+        if group == "projects" or src.stem in {"locinav", "motion-mllm", "soar"}:
+            sizes.append(960)
+        sizes = [w for w in sizes if w < width]
+        for w in sizes:
+            preview(src, w)
+        manifest[src.relative_to(assets).as_posix()] = dict(width=width, height=height, sizes=sizes)
+
+for width in (320, 640):
+    preview(assets / "img/shuyao-shi.jpg", width)
+
+(root / "_data/image_sizes.json").write_text(
+    json.dumps(manifest, indent=2, sort_keys=True) + "\n", encoding="utf-8")

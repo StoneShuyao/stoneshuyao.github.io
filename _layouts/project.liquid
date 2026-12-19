@@ -1,0 +1,40 @@
+---
+layout: default
+---
+<div class="frame reading project-detail">
+  <a class="back" href="../#{{ page.slug }}">← Projects</a>
+  <h1>{{ page.title | keep_phrases: page.nowrap }}</h1>
+  <ul class="jump" aria-label="Papers in this project">
+    {% for entry in page.papers %}
+      <li><a href="#{{ entry.id }}">{{ site.data.papers_by_id[entry.id].name | escape }}</a></li>
+    {% endfor %}
+  </ul>
+  {% for entry in page.papers %}
+    {% assign paper = site.data.papers_by_id[entry.id] %}
+    {% assign publication = page.root | append: 'publications/#' | append: paper.id %}
+    <article id="{{ paper.id }}" aria-labelledby="{{ paper.id }}-title">
+      <h2 id="{{ paper.id }}-title"><a href="{{ publication }}">{{ paper.web_title | escape }}</a></h2>
+      <div class="resources">
+        <a class="venue" href="{{ publication }}" title="View {{ paper.name | escape }} in Publications">{{ paper.abbr | escape }}</a>
+        <a href="{{ page.root }}assets/pdf/{{ paper.id }}.pdf" target="_blank" rel="noopener">PDF</a>
+        {% if entry.local_video or entry.talk or paper.links.Video %}
+          {% include project-play.liquid entry=entry paper=paper %}
+        {% endif %}
+        {% for link in paper.links %}
+          {% if link[0] == 'Project Page' or link[0] == 'Code' %}<a href="{{ link[1] | escape }}">{{ link[0] | escape }}</a>{% endif %}
+        {% endfor %}
+      </div>
+      <div class="abstract">{{ site.data.abstracts[entry.id] | project_abstract }}</div>
+      <div class="figures">
+        {% for figure in entry.figures %}
+          <figure>
+            <button class="picture expand" type="button" aria-haspopup="dialog" aria-controls="figure-full" aria-label="Enlarge {{ figure.caption | escape }}" data-paper="{{ paper.name | escape }}" data-description="{{ figure.caption | escape }}">
+              {% include figure-image.liquid src=figure.src alt=figure.alt %}
+            </button>
+            <figcaption>{{ figure.caption | escape }}</figcaption>
+          </figure>
+        {% endfor %}
+      </div>
+    </article>
+  {% endfor %}
+</div>

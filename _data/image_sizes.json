@@ -1,0 +1,130 @@
+{
+  "projects/coedge-fig2.webp": {
+    "height": 500,
+    "sizes": [
+      960
+    ],
+    "width": 1705
+  },
+  "projects/heven-fig3.webp": {
+    "height": 610,
+    "sizes": [
+      960
+    ],
+    "width": 1785
+  },
+  "projects/heven-fig5.webp": {
+    "height": 588,
+    "sizes": [
+      960
+    ],
+    "width": 1197
+  },
+  "projects/locinav-fig2.webp": {
+    "height": 780,
+    "sizes": [
+      960
+    ],
+    "width": 1698
+  },
+  "projects/motion-mllm-fig2.webp": {
+    "height": 840,
+    "sizes": [
+      960
+    ],
+    "width": 1608
+  },
+  "projects/soar-fig1.webp": {
+    "height": 1197,
+    "sizes": [
+      960
+    ],
+    "width": 1476
+  },
+  "projects/unisense-fig4.webp": {
+    "height": 490,
+    "sizes": [
+      960
+    ],
+    "width": 1640
+  },
+  "projects/unisense-fig8.webp": {
+    "height": 355,
+    "sizes": [
+      960
+    ],
+    "width": 1695
+  },
+  "projects/vi-map-fig5.webp": {
+    "height": 440,
+    "sizes": [
+      960
+    ],
+    "width": 1775
+  },
+  "projects/vilam-fig2.webp": {
+    "height": 610,
+    "sizes": [
+      960
+    ],
+    "width": 1705
+  },
+  "projects/vips-fig3.webp": {
+    "height": 440,
+    "sizes": [
+      960
+    ],
+    "width": 1785
+  },
+  "publications/heven.webp": {
+    "height": 777,
+    "sizes": [
+      320,
+      640
+    ],
+    "width": 1815
+  },
+  "publications/locinav.webp": {
+    "height": 858,
+    "sizes": [
+      320,
+      640,
+      960
+    ],
+    "width": 2016
+  },
+  "publications/motion-mllm.webp": {
+    "height": 858,
+    "sizes": [
+      320,
+      640,
+      960
+    ],
+    "width": 2016
+  },
+  "publications/soar.webp": {
+    "height": 1367,
+    "sizes": [
+      320,
+      640,
+      960
+    ],
+    "width": 1600
+  },
+  "publications/vilam.webp": {
+    "height": 616,
+    "sizes": [
+      320,
+      640
+    ],
+    "width": 1355
+  },
+  "publications/vips.webp": {
+    "height": 829,
+    "sizes": [
+      320,
+      640
+    ],
+    "width": 1600
+  }
+}
