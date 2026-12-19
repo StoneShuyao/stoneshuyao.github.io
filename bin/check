@@ -180,6 +180,19 @@ summaries = paths.map do |path|
     embed = File.read(File.join(site, globe_path))
     abort "Invalid globe asset" unless embed.scan(script).size == 1 && embed.include?("noindex,nofollow")
     abort "Missing or duplicate globe" unless html.scan(%(src="#{globe_path}")).size == 1 && html.include?(globe.fetch("stats"))
+    stats_file = File.join(site, "assets/visitor-stats.json")
+    if File.exist?("_data/visitor_stats.json")
+      stats = JSON.parse(File.read(stats_file))
+      abort "Unexpected visitor data" unless stats.keys.sort == %w[countries display_views views]
+      views = stats.fetch("views")
+      countries = stats.fetch("countries")
+      abort "Invalid country summary" unless countries == countries.uniq.sort && countries.all? { |s| s.match?(/\A[A-Z]{2}\z/) }
+      count = html[/<span class="visitor-counts".*?<\/span>\s*<strong>.*?<\/span>/m].to_s.gsub(/<[^>]*>/, "").split.join(" ")
+      expected = "#{views} #{views == 1 ? 'view' : 'views'} · #{countries.size} #{countries.size == 1 ? 'country' : 'countries'}"
+      abort "Incorrect visitor counts" unless count.delete(",") == expected
+    elsif File.exist?(stats_file) || html.include?('class="visitor-counts"')
+      abort "Unexpected visitor counts without a snapshot"
+    end
   elsif html.include?("mapmyvisitors.com/") || html.include?(globe_path)
     abort "Unexpected visitor tracking on #{path}"
   end

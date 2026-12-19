@@ -4,6 +4,8 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
+  schedule:
+    - cron: '23 * * * *'
 
 permissions:
   contents: read
@@ -19,6 +21,8 @@ jobs:
     timeout-minutes: 15
     env:
       BUNDLE_FROZEN: "true"
+    outputs:
+      uploaded: ${{ steps.upload.outcome }}
     steps:
       - name: Check out the site
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -31,15 +35,23 @@ jobs:
         with:
           ruby-version: '4.0'
           bundler-cache: true
+      - name: Refresh public homepage counts
+        id: visitors
+        run: ruby bin/visitor-stats.rb
       - name: Build and check the production site
+        if: github.event_name != 'schedule' || steps.visitors.outputs.changed == 'true'
+        id: site
         run: bin/site release
       - name: Upload the verified site
+        if: steps.site.outcome == 'success'
+        id: upload
         uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: _release
 
   deploy:
     needs: build
+    if: needs.build.outputs.uploaded == 'success'
     runs-on: ubuntu-24.04
     timeout-minutes: 10
     permissions:

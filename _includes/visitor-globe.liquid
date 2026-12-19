@@ -3,16 +3,26 @@
   <iframe title="Rotating globe of approximate visitor locations" width="200" height="220"
           sandbox="allow-scripts allow-popups" referrerpolicy="origin"
           src="{{ page.root }}assets/visitor-globe.html"></iframe>
-  <a href="{{ site.visitor_globe.stats | escape }}" target="_blank" rel="noopener noreferrer">Visitor statistics</a>
+  {% assign stats = site.data.visitor_stats %}
+  {% if stats %}
+    {% assign countries = stats.countries | size %}
+    <span class="visitor-counts" title="Homepage views and countries identified by MapMyVisitors. Unknown locations are excluded from the country count.">
+      <strong>{{ stats.display_views }}</strong> {% if stats.views == 1 %}view{% else %}views{% endif %}
+      <span aria-hidden="true">·</span>
+      <strong>{{ countries }}</strong> {% if countries == 1 %}country{% else %}countries{% endif %}
+    </span>
+  {% endif %}
+  <a href="{{ site.visitor_globe.stats | escape }}" target="_blank" rel="noopener noreferrer"{% if stats %} hidden{% endif %}>Visitor statistics</a>
 </div>
 <script>
-  // When a content blocker prevents the widget loading, keep only the statistics link.
+  // If the map is blocked, keep a way to reach the detailed report.
   window.addEventListener('message', function checkGlobe(event) {
     const frame = document.querySelector('.visitor-globe iframe');
     if (frame && event.source === frame.contentWindow && event.data === 'visitor-globe-unavailable') {
+      frame.parentElement.querySelector('a').hidden = false;
       frame.remove();
       window.removeEventListener('message', checkGlobe);
     }
   });
 </script>
-<noscript><style>.visitor-globe iframe{display:none}</style></noscript>
+<noscript><style>.visitor-globe iframe{display:none}.visitor-globe a[hidden]{display:inline}</style></noscript>

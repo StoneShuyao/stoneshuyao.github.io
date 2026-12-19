@@ -25,6 +25,9 @@ case "${1:-preview}" in
     JEKYLL_ENV=production ruby -S bundle exec jekyll build --trace --config _config.yml,_config.production.yml
     touch _release/.nojekyll
     cp LICENSE _release/assets/al-folio-LICENSE.txt
+    if [ -f _data/visitor_stats.json ]; then
+      cp _data/visitor_stats.json _release/assets/visitor-stats.json
+    fi
     ruby bin/check --release
     ruby bin/preview-sharing.rb
     ;;

@@ -104,6 +104,10 @@ The footer shows the latest commit date for the site’s content, templates, ass
 
 Only the production homepage embeds the MapMyVisitors globe. The widget runs in a sandboxed iframe and uses IP addresses to estimate visitor locations. [Visitor statistics](https://mapmyvisitors.com/web/1ca56) are public. The embed settings live in [`_config.production.yml`](_config.production.yml). Regular local previews omit the widget.
 
+GitHub Actions checks the public report at 23 minutes past each hour and on each push to `main`. Scheduled runs skip deployment when the totals are unchanged. Views count homepage widget loads, including repeat visits. The country count combines known codes from the public heatmap across refreshes. Unknown locations contribute only to views.
+
+Run `ruby bin/visitor-stats.rb` before `bin/site release` to refresh the counts locally. The published `assets/visitor-stats.json` contains the total, its formatted value and the set of country codes. Individual visit records stay out of the build. If the report changes or becomes unavailable, the build uses the previous snapshot when available and otherwise links to the report.
+
 ## Search and sharing
 
 Local previews use `noindex,nofollow`. The production build applies [`_config.production.yml`](_config.production.yml) to generate canonical URLs, sharing metadata, [sitemap.xml](https://stoneshuyao.github.io/sitemap.xml), and [robots.txt](https://stoneshuyao.github.io/robots.txt). Each page uses its own description or falls back to the site description. Sharing cards use the portrait from the About page.

@@ -1,5 +1,6 @@
 _site/
 _release/
+_data/visitor_stats.json
 .sass-cache/
 .jekyll-cache/
 .jekyll-metadata

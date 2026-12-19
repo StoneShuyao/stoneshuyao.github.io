@@ -10,7 +10,10 @@
  background:radial-gradient(closest-side,var(--ocean) 99%,transparent 100%) center top / 200px 200px no-repeat
 }
 [data-theme="dark"] .visitor-globe iframe{--ocean:#000}
-.visitor-globe a{color:var(--muted)}
+.visitor-globe a,.visitor-counts{color:var(--muted)}
+.visitor-counts{font-variant-numeric:tabular-nums}
+.visitor-counts strong{font-weight:550}
+.visitor-counts span{margin:0 .35em}
 .visitor-globe a:hover{color:var(--link)}
 @media print{.visitor-globe{display:none}}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) 245px;column-gap:58px;align-items:start;grid-template-areas:"bio portrait" "interests portrait";row-gap:30px}
