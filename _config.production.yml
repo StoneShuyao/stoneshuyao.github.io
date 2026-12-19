@@ -4,5 +4,5 @@ baseurl: ""
 destination: _release
 allow_indexing: true
 # Search Console HTML tag: paste only the content value.
-google_site_verification: ""
+google_site_verification: "PQfPVET0RWvwwl_dZZ2UklY2v_OqnDhi25iSGuyZ2n8"
 include: ["_pages", "_production"]
