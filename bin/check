@@ -61,8 +61,10 @@ def read_page(site, path)
   html
 end
 
+student_note = "Student mentored by #{CGI.escapeHTML(YAML.load_file('_config.yml').fetch('title'))}"
 { "index.html" => selected, "publications/index.html" => groups.flat_map(&:last) }.each do |path, items|
   html = read_page(site, path)
+  abort "Missing student marker legend in #{path}" unless html.include?("<sup>‡</sup> #{student_note}.")
   articles = html.scan(/<article id="([^"]+)" class="paper">(.*?)<\/article>/m)
   abort "Wrong publication order in #{path}" unless articles.map(&:first) == items.map { |p| p.fetch("id") }
   if path == "index.html"
@@ -74,6 +76,12 @@ end
     abort "Missing bylines" unless html.scan(/class="byline"/).size == items.size
   end
   items.zip(articles).each do |paper, (id, block)|
+    byline = block[%r{<p class="authors">(.*?)</p>}m, 1].to_s
+    student = paper["mentored_student"]
+    abort "Wrong student marker count for #{id}" unless byline.count("‡") == (student ? 1 : 0)
+    if student && !byline.include?(%(#{CGI.escapeHTML(student)}<sup title="#{student_note}">‡</sup>))
+      abort "Missing student marker for #{student} in #{id}"
+    end
     abort "Missing abstract for #{id}" if abstracts.fetch(id).empty? || !block.include?(%(id="abs-#{id}"))
     abort "Missing PDF for #{id}" unless block.include?("assets/pdf/#{id}.pdf")
     bib = block[/<code>(.*?)<\/code>/m, 1]

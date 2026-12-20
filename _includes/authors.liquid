@@ -12,8 +12,9 @@
     <span class="name">
       {%- if include.compact and forloop.last and names.size > 1 -%}and&#32;{%- endif -%}
       {%- if name == site.title -%}<b>{{ name | escape }}</b>{%- else -%}{{ name | escape }}{%- endif -%}
-      {%- if paper.mentor == name -%}<sup title="Mentor to the first author">‡</sup>
-      {%- elsif paper.co_primary and forloop.index <= paper.co_primary -%}<sup title="Co-primary author">*</sup>
+      {%- if paper.co_primary and forloop.index <= paper.co_primary -%}<sup title="Co-primary author">*</sup>
+      {%- endif -%}
+      {%- if paper.mentored_student == name -%}<sup title="Student mentored by {{ site.title | escape }}">‡</sup>
       {%- endif -%}
       {%- unless forloop.last -%}{% unless include.compact and names.size == 2 %},{% endunless %}{%- endunless -%}
     </span>{% unless forloop.last %}&#32;{% endunless %}

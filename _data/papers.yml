@@ -58,7 +58,7 @@ heven:
   - Wei Gao
   - Guoliang Xing
   - Zhenyu Yan
-  mentor: Shuyao Shi
+  mentored_student: Chen Bian
   abbr: SenSys’27
   venue_url: https://sensys.acm.org/2027/
   venue: ACM/IEEE International Conference on Embedded Artificial Intelligence and Sensing Systems (SenSys)
@@ -70,6 +70,7 @@ heven:
 ren2025unisense:
   id: unisense
   name: UniSense
+  mentored_student: Haojie Ren
   year: 2025
   abbr: MobiSys’25
   venue_url: https://www.sigmobile.org/mobisys/2025/
@@ -105,7 +106,7 @@ cui2024vilam:
   name: VILAM
   selected: true
   display_title: 'VILAM: Infrastructure-Assisted 3D Visual Localization and Mapping for Autonomous Driving'
-  mentor: Shuyao Shi
+  mentored_student: Jiahe Cui
   abbr: NSDI’24
   venue_url: https://www.usenix.org/conference/nsdi24
   venue: 21st USENIX Symposium on Networked Systems Design and Implementation (NSDI)
