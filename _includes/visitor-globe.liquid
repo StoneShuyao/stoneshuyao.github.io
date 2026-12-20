@@ -5,11 +5,9 @@
           src="{{ page.root }}assets/visitor-globe.html"></iframe>
   {% assign stats = site.data.visitor_stats %}
   {% if stats %}
-    {% assign countries = stats.countries | size %}
-    <span class="visitor-counts" title="Homepage views and countries identified by MapMyVisitors. Unknown locations are excluded from the country count.">
+    <span class="visitor-counts" title="Homepage views recorded by MapMyVisitors, including repeat visits.">
       <strong>{{ stats.display_views }}</strong> {% if stats.views == 1 %}view{% else %}views{% endif %}
-      <span aria-hidden="true">·</span>
-      <strong>{{ countries }}</strong> {% if countries == 1 %}country{% else %}countries{% endif %}
+      since <time datetime="{{ site.visitor_globe.since | date: '%Y-%m' }}">{{ site.visitor_globe.since | date: '%b %Y' }}</time>
     </span>
   {% endif %}
   <a href="{{ site.visitor_globe.stats | escape }}" target="_blank" rel="noopener noreferrer"{% if stats %} hidden{% endif %}>Visitor statistics</a>

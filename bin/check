@@ -1,6 +1,7 @@
 #!/usr/bin/env ruby
 # Check generated content and local links without relying on any external services.
 require "cgi"
+require "date"
 require "yaml"
 require "json"
 
@@ -195,9 +196,11 @@ summaries = paths.map do |path|
       views = stats.fetch("views")
       countries = stats.fetch("countries")
       abort "Invalid country summary" unless countries == countries.uniq.sort && countries.all? { |s| s.match?(/\A[A-Z]{2}\z/) }
-      count = html[/<span class="visitor-counts".*?<\/span>\s*<strong>.*?<\/span>/m].to_s.gsub(/<[^>]*>/, "").split.join(" ")
-      expected = "#{views} #{views == 1 ? 'view' : 'views'} · #{countries.size} #{countries.size == 1 ? 'country' : 'countries'}"
-      abort "Incorrect visitor counts" unless count.delete(",") == expected
+      count = html[%r{<span class="visitor-counts"[^>]*>(.*?)</span>}m, 1].to_s.gsub(/<[^>]*>/, "").split.join(" ")
+      formatted = views.to_s.reverse.scan(/\d{1,3}/).join(",").reverse
+      since = Date.iso8601(globe.fetch("since")).strftime("%b %Y")
+      expected = "#{formatted} #{views == 1 ? 'view' : 'views'} since #{since}"
+      abort "Incorrect visitor count" unless count == expected
     elsif File.exist?(stats_file) || html.include?('class="visitor-counts"')
       abort "Unexpected visitor counts without a snapshot"
     end
