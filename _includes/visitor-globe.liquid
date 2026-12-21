@@ -1,8 +1,15 @@
-{% comment %}The provider resolves protocol-relative requests using the frame's own URL.{% endcomment %}
 <div id="visitors" class="visitor-globe">
-  <iframe title="Rotating globe of approximate visitor locations" width="200" height="220"
-          sandbox="allow-scripts allow-popups" referrerpolicy="origin"
-          src="{{ page.root }}assets/visitor-globe.html"></iframe>
+  <div class="visitor-map">
+    <a href="{{ site.visitor_globe.stats | escape }}" target="_blank" rel="noopener noreferrer"
+       aria-label="Visitor statistics" title="Visitor statistics">
+      <canvas width="400" height="400" aria-hidden="true"></canvas>
+    </a>
+    <template>
+      <iframe title="Rotating globe of approximate visitor locations" width="200" height="220"
+              sandbox="allow-scripts allow-popups" referrerpolicy="origin"
+              aria-hidden="true" tabindex="-1" src="{{ page.root }}assets/visitor-globe.html"></iframe>
+    </template>
+  </div>
   {% assign stats = site.data.visitor_stats %}
   {% if stats %}
     <span class="visitor-counts" title="Homepage views recorded by MapMyVisitors, including repeat visits.">
@@ -10,17 +17,5 @@
       since <time datetime="{{ site.visitor_globe.since | date: '%Y-%m' }}">{{ site.visitor_globe.since | date: '%b %Y' }}</time>
     </span>
   {% endif %}
-  <a href="{{ site.visitor_globe.stats | escape }}" target="_blank" rel="noopener noreferrer"{% if stats %} hidden{% endif %}>Visitor statistics</a>
 </div>
-<script>
-  // If the map is blocked, keep a way to reach the detailed report.
-  window.addEventListener('message', function checkGlobe(event) {
-    const frame = document.querySelector('.visitor-globe iframe');
-    if (frame && event.source === frame.contentWindow && event.data === 'visitor-globe-unavailable') {
-      frame.parentElement.querySelector('a').hidden = false;
-      frame.remove();
-      window.removeEventListener('message', checkGlobe);
-    }
-  });
-</script>
-<noscript><style>.visitor-globe iframe{display:none}.visitor-globe a[hidden]{display:inline}</style></noscript>
+<script defer src="{{ page.root }}assets/js/visitor-globe.js"></script>

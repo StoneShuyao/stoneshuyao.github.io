@@ -189,6 +189,8 @@ summaries = paths.map do |path|
     embed = File.read(File.join(site, globe_path))
     abort "Invalid globe asset" unless embed.scan(script).size == 1 && embed.include?("noindex,nofollow")
     abort "Missing or duplicate globe" unless html.scan(%(src="#{globe_path}")).size == 1 && html.include?(globe.fetch("stats"))
+    abort "Missing local globe" unless html.include?('src="assets/js/visitor-globe.js"') &&
+      File.file?(File.join(site, "assets/img/land.png")) && html.include?('aria-label="Visitor statistics"')
     stats_file = File.join(site, "assets/visitor-stats.json")
     if File.exist?("_data/visitor_stats.json")
       stats = JSON.parse(File.read(stats_file))

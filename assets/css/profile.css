@@ -4,16 +4,25 @@
 }
 .about{padding:46px 0 0}
 .visitor-globe{margin:32px auto 0;display:grid;justify-items:center;gap:5px;font-size:13px}
-/* The globe is transparent. Change the disk without reloading the counter. */
-.visitor-globe iframe{
- --ocean:#fff;display:block;border:0;max-width:100%;color-scheme:only light;
+.visitor-map{--ocean:#fff;position:relative;width:200px;height:220px}
+[data-theme="dark"] .visitor-map{--ocean:#000}
+.visitor-map iframe{
+ position:absolute;inset:0;border:0;color-scheme:only light;
  background:radial-gradient(closest-side,var(--ocean) 99%,transparent 100%) center top / 200px 200px no-repeat
 }
-[data-theme="dark"] .visitor-globe iframe{--ocean:#000}
-.visitor-globe a,.visitor-counts{color:var(--muted)}
-.visitor-counts{font-variant-numeric:tabular-nums}
+.visitor-map iframe[aria-hidden]{opacity:0;pointer-events:none}
+.visitor-map a,.visitor-map canvas{display:block;width:200px;height:200px;border-radius:50%}
+.visitor-map a{position:relative;background:var(--ocean);box-shadow:0 12px 10px -12px #132c4666}
+.visitor-map canvas{background:url(../img/land.png) 12% center / 200% 100% no-repeat}
+.visitor-map canvas.rendered{background:none}
+.visitor-map a::after{
+ content:"";position:absolute;inset:0;border-radius:inherit;
+ background:radial-gradient(circle at 34% 27%,#fff3,transparent 39%,#062d5326 67%,#04213c52 79%);
+ box-shadow:inset 0 0 0 1px #42749c47,inset -3px -4px 10px #09396233
+}
+[data-theme="dark"] .visitor-map canvas{filter:brightness(1.45)}
+.visitor-counts{color:var(--muted);font-variant-numeric:tabular-nums}
 .visitor-counts strong{font-weight:550}
-.visitor-globe a:hover{color:var(--link)}
 @media print{.visitor-globe{display:none}}
 .intro{display:grid;grid-template-columns:minmax(0,1fr) 245px;column-gap:58px;align-items:start;grid-template-areas:"bio portrait" "interests portrait";row-gap:30px}
 .bio{grid-area:bio}
