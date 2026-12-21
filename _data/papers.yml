@@ -1,13 +1,9 @@
-locinav:
+shi2026locinavposeindexedvisualcaching:
   id: locinav
   year: 2027
   name: LociNav
   selected: true
-  pending: true
-  title: 'LociNav: Pose-Indexed Visual Caching and Retrieval for Iterative Object-Goal Navigation'
-  authors:
-  - Shuyao Shi
-  - Kang G. Shin
+  bib_note: arXiv BibTeX
   abbr: ICLR’27
   venue_url: https://iclr.cc/Conferences/2027
   venue: 15th International Conference on Learning Representations (ICLR)
@@ -16,18 +12,17 @@ locinav:
   links:
     Project Page: https://stoneshuyao.github.io/locinav/
     Video: https://stoneshuyao.github.io/locinav/assets/teaser.mp4
+    arXiv: https://arxiv.org/abs/2612.30051
   nowrap:
   - Pose-Indexed
   - Object-Goal Navigation
 
-shi2026feeling:
+shi2026feelingspaceegomotionawarevideo:
   id: motion-mllm
   year: 2027
   name: Motion-MLLM
   selected: true
-  bib_note: Google Scholar BibTeX (arXiv preprint)
-  author_names:
-    Kang G Shin: Kang G. Shin
+  bib_note: arXiv BibTeX
   abbr: ICLR’27
   venue_url: https://iclr.cc/Conferences/2027
   venue: 15th International Conference on Learning Representations (ICLR)

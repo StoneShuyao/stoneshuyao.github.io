@@ -54,9 +54,9 @@ The standalone file `_site/About-Preview.html` embeds the homepage styles and im
 
 The homepage lists selected papers in file order. Publications groups papers by year, newest first, and preserves file order within each year. The optional `nowrap` list keeps specific phrases together. Long author lists collapse only when they exceed the available width.
 
-For papers awaiting a public citation, set `pending: true` and provide the title and authors in YAML. LociNav and HEVEN currently use this format. When a citation becomes available, add it to the bibliography, update the YAML key, and remove the temporary fields. Keep the existing `id` so links remain valid.
+For papers awaiting a public citation, set `pending: true` and provide the title and authors in YAML. HEVEN currently uses this format. When a citation becomes available, add it to the bibliography, update the YAML key, and remove the temporary fields. Keep the existing `id` so links remain valid.
 
-Motion-MLLM uses the Google Scholar entry `shi2026feeling` for [arXiv:2603.17980](https://arxiv.org/abs/2603.17980). Display adjustments to author names leave the citation unchanged.
+[LociNav](https://arxiv.org/bibtex/2612.30051) and [Motion-MLLM](https://arxiv.org/bibtex/2603.17980) use the official arXiv BibTeX exports. Their arXiv buttons link to the latest versions without a version suffix.
 
 ### Projects
 
